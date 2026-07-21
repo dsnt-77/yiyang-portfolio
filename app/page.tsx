@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowUpRight, Asterisk, MoveUpRight } from "lucide-react";
+import { ArrowUpRight, Asterisk, MoveUpRight } from "lucide-react";
 import {
   motion,
   useMotionValue,
@@ -8,7 +8,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { CSSProperties, MouseEvent, ReactNode, useRef } from "react";
+import { CSSProperties, MouseEvent, ReactNode, useRef, useState } from "react";
 
 const galleryImages = [
   "/portfolio/flashlight-hero.jpg",
@@ -63,6 +63,29 @@ const experiences = [
   {
     title: "海外增长与转化",
     copy: "Dynal · 2026.01—2026.04｜面向北美市场日均触达 25 位 KOL、周均落地 5 个合作；将 50 万粉丝级 KOL 报价由 1,000 美元谈至 300 美元，节省 70%；提交 3 条支付体验建议，2 条获采纳。",
+  },
+];
+
+const heroSignals = [
+  {
+    label: "AI Product",
+    href: "#experience",
+    copy: "把社媒反馈、用户需求和版本更新整理成可执行的产品建议。",
+  },
+  {
+    label: "AIGC Content",
+    href: "#projects",
+    copy: "用热点日历、内容选题和作品筛选维持账号活跃与创作者生态。",
+  },
+  {
+    label: "Overseas Ops",
+    href: "#experience",
+    copy: "面向海外 KOL 与用户做沟通、排期、报价协同和增长转化。",
+  },
+  {
+    label: "Design Craft",
+    href: "#about",
+    copy: "用工业设计训练补足产品审美、体验判断和落地表达。",
   },
 ];
 
@@ -169,6 +192,8 @@ function MagneticPortfolio() {
   const y = useMotionValue(0);
   const smoothX = useSpring(x, { stiffness: 120, damping: 18 });
   const smoothY = useSpring(y, { stiffness: 120, damping: 18 });
+  const rotateY = useTransform(smoothX, [-42, 42], [-4, 4]);
+  const rotateX = useTransform(smoothY, [-42, 42], [4, -4]);
 
   function handleMove(event: MouseEvent<HTMLDivElement>) {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -179,26 +204,30 @@ function MagneticPortfolio() {
   return (
     <motion.div
       className="portrait-wrap"
-      style={{ x: smoothX, y: smoothY }}
+      style={{ x: smoothX, y: smoothY, rotateX, rotateY }}
       onMouseMove={handleMove}
       onMouseLeave={() => {
         x.set(0);
         y.set(0);
       }}
-      initial={{ opacity: 0, y: 40, rotate: -2.5 }}
-      animate={{ opacity: 1, y: 0, rotate: -2.5 }}
+      initial={{ opacity: 0, y: 44, scale: 0.96 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.9, delay: 0.55 }}
     >
       <div className="portrait-glow" />
-      <img src="/portfolio/portfolio-overview.jpg" alt="李怡洋作品集项目概览" />
-      <div className="available-chip">
-        <span /> Open to AI product roles
-      </div>
+      <motion.img
+        src="/avatar-yiyang-hero.png"
+        alt="李怡洋 3D 卡通头像"
+        animate={{ y: [0, -10, 0] }}
+        transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
+      />
     </motion.div>
   );
 }
 
 function HeroSection() {
+  const [activeSignal, setActiveSignal] = useState(heroSignals[0]);
+
   return (
     <section className="hero" id="top">
       <FadeIn y={-20} className="nav-shell">
@@ -224,15 +253,38 @@ function HeroSection() {
 
       <MagneticPortfolio />
 
+      <div className="hero-cues" aria-label="能力线索">
+        {heroSignals.map((signal, index) => (
+          <a
+            className={`hero-cue hero-cue-${index + 1} ${
+              activeSignal.label === signal.label ? "is-active" : ""
+            }`}
+            href={signal.href}
+            key={signal.label}
+            onFocus={() => setActiveSignal(signal)}
+            onMouseEnter={() => setActiveSignal(signal)}
+          >
+            {signal.label}
+          </a>
+        ))}
+      </div>
+
+      <motion.div
+        className="hero-signal"
+        key={activeSignal.label}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.28 }}
+      >
+        <span>{activeSignal.label}</span>
+        <p>{activeSignal.copy}</p>
+      </motion.div>
+
       <div className="hero-bottom">
         <FadeIn delay={0.32}>
           <p className="hero-intro">
-            AI 产品运营 × 工业设计，连接用户需求、内容增长与产品落地。
+            AI 产品运营 × 海外增长 × AIGC 内容，把内容洞察转成产品反馈与真实增长。
           </p>
-        </FadeIn>
-        <FadeIn delay={0.42} className="scroll-note">
-          <ArrowDown aria-hidden="true" />
-          Scroll to explore
         </FadeIn>
         <FadeIn delay={0.5}>
           <ContactButton label="下载简历" href="/resume-li-yiyang.pdf" download />
