@@ -19,9 +19,9 @@ export async function generateMetadata(): Promise<Metadata> {
     requestHeaders.get("x-forwarded-proto") ??
     (host.startsWith("localhost") ? "http" : "https");
   const baseUrl = new URL(`${protocol}://${host}`);
-  const title = "Jack — 3D Creator";
+  const title = "李怡洋｜AI 产品运营与产品设计";
   const description =
-    "Independent 3D creator crafting bold visual worlds, motion and digital experiences.";
+    "李怡洋的个人网站：AI 产品运营、海外内容与 KOL 增长经验，以及工业设计作品。";
 
   return {
     metadataBase: baseUrl,
@@ -36,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: new URL("/og.png", baseUrl).toString(),
           width: 1536,
           height: 806,
-          alt: "Jack — 3D Creator",
+          alt: "李怡洋｜AI 产品运营与产品设计",
         },
       ],
     },
@@ -55,7 +55,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="zh-CN">
       <body className={kanit.variable}>{children}</body>
     </html>
   );

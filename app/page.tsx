@@ -10,76 +10,59 @@ import {
 } from "framer-motion";
 import { CSSProperties, MouseEvent, ReactNode, useRef } from "react";
 
-const portraitUrl =
-  "https://shrug-person-78902957.figma.site/_components/v2/d24c01ad3a56fc65e942a1f501eb73db42d7cf9a/Rectangle_40443.81459862.png";
-
 const galleryImages = [
-  "https://motionsites.ai/assets/hero-space-voyage-preview-eECLH3Yc.gif",
-  "https://motionsites.ai/assets/hero-codenest-preview-Cgppc2qV.gif",
-  "https://motionsites.ai/assets/hero-vex-ventures-preview-BczMFIiw.gif",
-  "https://motionsites.ai/assets/hero-stellar-ai-v2-preview-DjvxjG3C.gif",
-  "https://motionsites.ai/assets/hero-asme-preview-B_nGDnTP.gif",
-  "https://motionsites.ai/assets/hero-transform-data-preview-Cx5OU29N.gif",
-  "https://motionsites.ai/assets/hero-vitara-preview-Cjz2QYyU.gif",
-  "https://motionsites.ai/assets/hero-terra-preview-BFjrCr7T.gif",
-  "https://motionsites.ai/assets/hero-skyelite-preview-DHaZIgUv.gif",
-  "https://motionsites.ai/assets/hero-aethera-preview-DknSlcTa.gif",
-  "https://motionsites.ai/assets/hero-designpro-preview-D8c5_een.gif",
-  "https://motionsites.ai/assets/hero-stellar-ai-preview-D3HL6bw1.gif",
-  "https://motionsites.ai/assets/hero-xportfolio-preview-D4A8maiC.gif",
-  "https://motionsites.ai/assets/hero-orbit-web3-preview-BXt4OttD.gif",
-  "https://motionsites.ai/assets/hero-nexora-preview-cx5HmUgo.gif",
-  "https://motionsites.ai/assets/hero-evr-ventures-preview-DZxeVFEX.gif",
-  "https://motionsites.ai/assets/hero-planet-orbit-preview-DWAP8Z1P.gif",
-  "https://motionsites.ai/assets/hero-new-era-preview-CocuDUm9.gif",
-  "https://motionsites.ai/assets/hero-wealth-preview-B70idl_u.gif",
-  "https://motionsites.ai/assets/hero-luminex-preview-CxOP7ce6.gif",
-  "https://motionsites.ai/assets/hero-celestia-preview-0yO3jXO8.gif",
+  "/portfolio/flashlight-hero.jpg",
+  "/portfolio/handwash-hero.jpg",
+  "/portfolio/scooter-hero.jpg",
+  "/portfolio/lounge-hero.jpg",
+  "/portfolio/flashlight-sketch.jpg",
+  "/portfolio/handwash-sketch.jpg",
+  "/portfolio/scooter-sketch.jpg",
+  "/portfolio/lounge-process.jpg",
+  "/portfolio/flashlight-details.jpg",
+  "/portfolio/handwash-details.jpg",
+  "/portfolio/scooter-details.jpg",
+  "/portfolio/lounge-details.jpg",
+  "/portfolio/graphic-works.jpg",
+  "/portfolio/model-works.jpg",
+  "/portfolio/render-works.jpg",
 ];
 
 const orbitals = [
   {
-    src: "https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png",
+    src: "/portfolio/flashlight-hero.jpg",
     className: "orbital orbital-moon",
     direction: -80,
   },
   {
-    src: "https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png",
+    src: "/portfolio/handwash-hero.jpg",
     className: "orbital orbital-gem",
     direction: -80,
   },
   {
-    src: "https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png",
+    src: "/portfolio/scooter-hero.jpg",
     className: "orbital orbital-lego",
     direction: 80,
   },
   {
-    src: "https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png",
+    src: "/portfolio/lounge-hero.jpg",
     className: "orbital orbital-cluster",
     direction: 80,
   },
 ];
 
-const services = [
+const experiences = [
   {
-    title: "3D Modeling",
-    copy: "Detailed objects, characters and environments shaped around your story — made for products, campaigns and digital worlds.",
+    title: "Flova AI 产品运营",
+    copy: "雨舟科技 · 2026.07—至今｜每周稳定产出 10 条社媒内容并搭建热点日历；围绕热点与版本更新策划活动，筛选优质作品、邀约创作者入驻展示；跟进用户需求，提交的 2 条产品建议均获采纳。",
   },
   {
-    title: "Rendering",
-    copy: "Cinematic stills with carefully directed light, texture and atmosphere that make an idea feel unmistakably real.",
+    title: "海外 KOL 协同",
+    copy: "亿万创想 · 2026.04—2026.07｜负责 KOL 日常邮件、合作优先级与交付排期，参与脚本、剪辑和视觉内容制作；协同运营 YouTube 约 5 万粉丝账号，单条合作约 300 美元，平均播放 7,000+。",
   },
   {
-    title: "Motion Design",
-    copy: "Expressive animation and motion systems that give brands rhythm, character and a memorable way to move.",
-  },
-  {
-    title: "Branding",
-    copy: "Distinct visual identities — from a singular mark to a flexible full system — built to stay recognizable everywhere.",
-  },
-  {
-    title: "Web Design",
-    copy: "Bold, responsive digital experiences where art direction, type and interaction work as one coherent composition.",
+    title: "海外增长与转化",
+    copy: "Dynal · 2026.01—2026.04｜面向北美市场日均触达 25 位 KOL、周均落地 5 个合作；将 50 万粉丝级 KOL 报价由 1,000 美元谈至 300 美元，节省 70%；提交 3 条支付体验建议，2 条获采纳。",
   },
 ];
 
@@ -87,38 +70,53 @@ type Project = {
   name: string;
   category: string;
   color: string;
+  cover: string;
   images: [string, string, string];
 };
 
 const projects: Project[] = [
   {
-    name: "Nextlevel Studio",
-    category: "Client / 2025",
-    color: "#ddff57",
+    name: "户外照明手电",
+    category: "Industrial Design / 2025",
+    color: "#7caeff",
+    cover: "/portfolio/flashlight-cover.jpg",
     images: [
-      "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055344_5eff02e0-87a5-41ce-b64f-eb08da8f33db.png&w=1280&q=85",
-      "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055431_11d841fd-8b41-46a5-82e4-b04f2407a7d8.png&w=1280&q=85",
-      "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055451_e317bf2d-28d4-48cc-86b0-6f72f25b6327.png&w=1280&q=85",
+      "/portfolio/flashlight-hero.jpg",
+      "/portfolio/flashlight-details.jpg",
+      "/portfolio/flashlight-lifestyle.jpg",
     ],
   },
   {
-    name: "Aura Identity",
-    category: "Personal / 2025",
-    color: "#eab8ff",
+    name: "儿童洗手机",
+    category: "Product & Interaction / 2025",
+    color: "#ffcd74",
+    cover: "/portfolio/handwash-cover.jpg",
     images: [
-      "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85",
-      "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png&w=1280&q=85",
-      "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png&w=1280&q=85",
+      "/portfolio/handwash-hero.jpg",
+      "/portfolio/handwash-details.jpg",
+      "/portfolio/handwash-lifestyle.jpg",
     ],
   },
   {
-    name: "Solaris Digital",
-    category: "Client / 2024",
-    color: "#ff754f",
+    name: "城市电动滑板车",
+    category: "Mobility Design / 2025",
+    color: "#ff875f",
+    cover: "/portfolio/scooter-cover.jpg",
     images: [
-      "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f.png&w=1280&q=85",
-      "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_060108_438f781a-9846-4dcc-89ab-c4e6cb830f5b.png&w=1280&q=85",
-      "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055818_9d062121-ad7e-46b9-999a-1a6a692ef1ee.png&w=1280&q=85",
+      "/portfolio/scooter-hero.jpg",
+      "/portfolio/scooter-details.jpg",
+      "/portfolio/scooter-lifestyle.jpg",
+    ],
+  },
+  {
+    name: "公共健康休息厅",
+    category: "System Design / 2024",
+    color: "#6dff8d",
+    cover: "/portfolio/lounge-cover.jpg",
+    images: [
+      "/portfolio/lounge-hero.jpg",
+      "/portfolio/lounge-system.jpg",
+      "/portfolio/lounge-details.jpg",
     ],
   },
 ];
@@ -149,16 +147,24 @@ function FadeIn({
   );
 }
 
-function ContactButton({ label = "Contact me" }: { label?: string }) {
+function ContactButton({
+  label = "联系我",
+  href = "mailto:2656738323@qq.com",
+  download = false,
+}: {
+  label?: string;
+  href?: string;
+  download?: boolean;
+}) {
   return (
-    <a className="contact-button" href="mailto:hello@jack.studio">
+    <a className="contact-button" href={href} download={download || undefined}>
       <span>{label}</span>
       <ArrowUpRight aria-hidden="true" />
     </a>
   );
 }
 
-function MagneticPortrait() {
+function MagneticPortfolio() {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const smoothX = useSpring(x, { stiffness: 120, damping: 18 });
@@ -166,8 +172,8 @@ function MagneticPortrait() {
 
   function handleMove(event: MouseEvent<HTMLDivElement>) {
     const rect = event.currentTarget.getBoundingClientRect();
-    x.set((event.clientX - rect.left - rect.width / 2) / 8);
-    y.set((event.clientY - rect.top - rect.height / 2) / 8);
+    x.set((event.clientX - rect.left - rect.width / 2) / 12);
+    y.set((event.clientY - rect.top - rect.height / 2) / 12);
   }
 
   return (
@@ -179,14 +185,14 @@ function MagneticPortrait() {
         x.set(0);
         y.set(0);
       }}
-      initial={{ opacity: 0, y: 40 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 40, rotate: -2.5 }}
+      animate={{ opacity: 1, y: 0, rotate: -2.5 }}
       transition={{ duration: 0.9, delay: 0.55 }}
     >
       <div className="portrait-glow" />
-      <img src={portraitUrl} alt="Jack, 3D artist" />
+      <img src="/portfolio/portfolio-overview.jpg" alt="李怡洋作品集项目概览" />
       <div className="available-chip">
-        <span /> Available for select projects
+        <span /> Open to AI product roles
       </div>
     </motion.div>
   );
@@ -196,11 +202,11 @@ function HeroSection() {
   return (
     <section className="hero" id="top">
       <FadeIn y={-20} className="nav-shell">
-        <nav aria-label="Main navigation">
+        <nav aria-label="主导航">
           <a href="#about">About</a>
-          <a href="#services">Services</a>
-          <a className="nav-mark" href="#top" aria-label="Jack home">
-            J<span>·</span>
+          <a href="#experience">Experience</a>
+          <a className="nav-mark" href="#top" aria-label="李怡洋首页">
+            LY<span>·</span>
           </a>
           <a href="#projects">Projects</a>
           <a href="#contact">Contact</a>
@@ -213,16 +219,15 @@ function HeroSection() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 0.12 }}
       >
-        <h1 className="hero-heading">Hi, I&apos;m Jack</h1>
+        <h1 className="hero-heading">Hi, I&apos;m Yiyang</h1>
       </motion.div>
 
-      <MagneticPortrait />
+      <MagneticPortfolio />
 
       <div className="hero-bottom">
         <FadeIn delay={0.32}>
           <p className="hero-intro">
-            A 3D creator driven by crafting striking and unforgettable digital
-            worlds.
+            AI 产品运营 × 工业设计，连接用户需求、内容增长与产品落地。
           </p>
         </FadeIn>
         <FadeIn delay={0.42} className="scroll-note">
@@ -230,7 +235,7 @@ function HeroSection() {
           Scroll to explore
         </FadeIn>
         <FadeIn delay={0.5}>
-          <ContactButton />
+          <ContactButton label="下载简历" href="/resume-li-yiyang.pdf" download />
         </FadeIn>
       </div>
     </section>
@@ -243,35 +248,25 @@ function MarqueeSection() {
     target: sectionRef,
     offset: ["start end", "end start"],
   });
-  const rowOneX = useTransform(scrollYProgress, [0, 1], ["-28%", "-4%"]);
-  const rowTwoX = useTransform(scrollYProgress, [0, 1], ["-4%", "-28%"]);
-  const firstRow = galleryImages.slice(0, 11);
-  const secondRow = galleryImages.slice(11);
+  const rowOneX = useTransform(scrollYProgress, [0, 1], ["-24%", "-4%"]);
+  const rowTwoX = useTransform(scrollYProgress, [0, 1], ["-4%", "-24%"]);
+  const firstRow = galleryImages.slice(0, 8);
+  const secondRow = galleryImages.slice(8);
 
   return (
-    <section className="marquee-section" ref={sectionRef} aria-label="Work reel">
+    <section className="marquee-section" ref={sectionRef} aria-label="作品预览">
       <div className="marquee-label">
-        <span>Selected visual explorations</span>
-        <span>2021—2026</span>
+        <span>Selected product explorations</span>
+        <span>2021—2025</span>
       </div>
       <motion.div className="reel-row" style={{ x: rowOneX }}>
         {[...firstRow, ...firstRow].map((src, index) => (
-          <img
-            key={`${src}-${index}`}
-            src={src}
-            alt="3D motion project preview"
-            loading="lazy"
-          />
+          <img key={`${src}-${index}`} src={src} alt="李怡洋作品集项目预览" loading="lazy" />
         ))}
       </motion.div>
       <motion.div className="reel-row" style={{ x: rowTwoX }}>
         {[...secondRow, ...secondRow].map((src, index) => (
-          <img
-            key={`${src}-${index}`}
-            src={src}
-            alt="Experimental design project preview"
-            loading="lazy"
-          />
+          <img key={`${src}-${index}`} src={src} alt="李怡洋设计过程与视觉作品" loading="lazy" />
         ))}
       </motion.div>
     </section>
@@ -288,10 +283,7 @@ function AnimatedCopy() {
 
   return (
     <motion.p ref={ref} className="about-copy" style={{ opacity }}>
-      With more than five years of experience, I combine 3D craft, brand
-      thinking and digital design to help ambitious ideas stand out. I love
-      turning the unfamiliar into something you can almost touch. Let&apos;s build
-      something incredible together.
+      我拥有产品设计与机械工程复合背景，也是一名 AI 产品运营实践者。擅长从用户需求、内容热点和产品版本出发，完成内容策划、活动运营、创作者引入与产品反馈闭环；工业设计训练则让我持续关注真实场景、使用体验与落地可行性。
     </motion.p>
   );
 }
@@ -306,8 +298,8 @@ function AboutSection() {
           src={item.src}
           alt=""
           aria-hidden="true"
-          initial={{ opacity: 0, x: item.direction, rotate: index % 2 ? -14 : 14 }}
-          whileInView={{ opacity: 1, x: 0, rotate: 0 }}
+          initial={{ opacity: 0, x: item.direction, rotate: index % 2 ? -8 : 8 }}
+          whileInView={{ opacity: 1, x: 0, rotate: index % 2 ? -5 : 5 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.95, delay: 0.1 + index * 0.08 }}
         />
@@ -315,37 +307,42 @@ function AboutSection() {
       <div className="about-content">
         <FadeIn>
           <div className="section-kicker">
-            <Asterisk aria-hidden="true" /> Behind the pixels
+            <Asterisk aria-hidden="true" /> Product thinking × Design craft
           </div>
           <h2 className="display-heading gradient-text">About me</h2>
         </FadeIn>
         <AnimatedCopy />
+        <FadeIn delay={0.08} className="about-facts">
+          <span>产品设计本科 · GPA 3.6 / 前 10%</span>
+          <span>机械设计及其自动化 · 二学位</span>
+          <span>CET-6 · 海外 KOL 沟通</span>
+        </FadeIn>
         <FadeIn delay={0.15}>
-          <ContactButton label="Start a project" />
+          <ContactButton label="联系我" />
         </FadeIn>
       </div>
     </section>
   );
 }
 
-function ServicesSection() {
+function ExperienceSection() {
   return (
-    <section className="services" id="services">
-      <div className="light-kicker">Capabilities / 05</div>
-      <h2 className="display-heading dark-display">Services</h2>
+    <section className="services" id="experience">
+      <div className="light-kicker">Selected roles / 03</div>
+      <h2 className="display-heading dark-display">Experience</h2>
       <div className="service-list">
-        {services.map((service, index) => (
+        {experiences.map((experience, index) => (
           <motion.article
             className="service-row"
-            key={service.title}
+            key={experience.title}
             initial={{ opacity: 0, y: 35 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.65, delay: index * 0.07 }}
           >
             <span className="service-number">{String(index + 1).padStart(2, "0")}</span>
-            <h3>{service.title}</h3>
-            <p>{service.copy}</p>
+            <h3>{experience.title}</h3>
+            <p>{experience.copy}</p>
             <MoveUpRight aria-hidden="true" />
           </motion.article>
         ))}
@@ -372,16 +369,21 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <span className="project-number">{String(index + 1).padStart(2, "0")}</span>
           <span className="project-category">{project.category}</span>
           <h3>{project.name}</h3>
-          <a href="#contact" className="project-link">
-            View project <ArrowUpRight aria-hidden="true" />
+          <a href={project.cover} className="project-link" target="_blank" rel="noreferrer">
+            项目封面 <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
         <div className="project-gallery" style={{ "--accent": project.color } as CSSProperties}>
+          <img
+            className="project-hero-image"
+            src={project.images[0]}
+            alt={`${project.name}主视觉`}
+            loading="lazy"
+          />
           <div className="project-stack">
-            <img src={project.images[0]} alt={`${project.name} detail one`} loading="lazy" />
-            <img src={project.images[1]} alt={`${project.name} detail two`} loading="lazy" />
+            <img src={project.images[1]} alt={`${project.name}功能细节`} loading="lazy" />
+            <img src={project.images[2]} alt={`${project.name}场景展示`} loading="lazy" />
           </div>
-          <img className="project-hero-image" src={project.images[2]} alt={`${project.name} hero artwork`} loading="lazy" />
         </div>
       </motion.article>
     </div>
@@ -393,7 +395,7 @@ function ProjectsSection() {
     <section className="projects" id="projects">
       <div className="projects-head">
         <div className="section-kicker">
-          <Asterisk aria-hidden="true" /> Selected work
+          <Asterisk aria-hidden="true" /> Selected work / 04
         </div>
         <h2 className="display-heading gradient-text">Projects</h2>
       </div>
@@ -410,11 +412,11 @@ function Footer() {
   return (
     <footer id="contact">
       <div className="footer-orbit" aria-hidden="true" />
-      <p>Have an idea worth making real?</p>
-      <a href="mailto:hello@jack.studio">Let&apos;s talk</a>
+      <p>想聊聊 AI、产品或设计？</p>
+      <a href="mailto:2656738323@qq.com">Let&apos;s talk</a>
       <div className="footer-meta">
-        <span>Jack Studio © 2026</span>
-        <span>3D / Motion / Digital</span>
+        <span>Li Yiyang © 2026</span>
+        <span>AI Product / Operations / Design</span>
         <a href="#top">Back to top ↑</a>
       </div>
     </footer>
@@ -427,7 +429,7 @@ export default function Home() {
       <HeroSection />
       <MarqueeSection />
       <AboutSection />
-      <ServicesSection />
+      <ExperienceSection />
       <ProjectsSection />
       <Footer />
     </main>

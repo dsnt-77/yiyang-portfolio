@@ -40,6 +40,8 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+/output/
+/tmp/
 
 # Local materials from the previous workspace project
 /public/exam-audio/

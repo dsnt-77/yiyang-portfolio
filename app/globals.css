@@ -131,7 +131,7 @@ nav > a:not(.nav-mark):hover {
 
 .hero-heading {
   width: 100%;
-  font-size: clamp(4.25rem, 16.3vw, 18rem);
+  font-size: clamp(4rem, 10.8vw, 12rem);
   font-weight: 900;
   letter-spacing: -0.072em;
   line-height: 0.86;
@@ -144,8 +144,8 @@ nav > a:not(.nav-mark):hover {
   position: absolute;
   z-index: 4;
   left: 50%;
-  bottom: 0;
-  width: clamp(290px, 34vw, 560px);
+  bottom: 8%;
+  width: clamp(360px, 47vw, 760px);
   translate: -50% 0;
   transform-origin: bottom center;
   will-change: transform;
@@ -155,15 +155,16 @@ nav > a:not(.nav-mark):hover {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-height: 72svh;
-  object-fit: contain;
-  object-position: bottom;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(215, 226, 234, 0.3);
+  border-radius: clamp(22px, 3vw, 46px);
+  object-fit: cover;
   filter: drop-shadow(0 26px 40px rgba(0, 0, 0, 0.48));
 }
 
 .portrait-glow {
   position: absolute;
-  inset: 23% 2% 5%;
+  inset: 12% 2% -2%;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(160, 40, 221, 0.42), rgba(79, 38, 97, 0.1) 49%, transparent 72%);
   filter: blur(22px);
@@ -172,8 +173,8 @@ nav > a:not(.nav-mark):hover {
 .available-chip {
   position: absolute;
   z-index: 4;
-  top: 52%;
-  right: -27%;
+  top: 63%;
+  right: -14%;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -360,33 +361,57 @@ nav > a:not(.nav-mark):hover {
   line-height: 1.48;
 }
 
+.about-facts {
+  width: min(880px, 100%);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.about-facts span {
+  display: grid;
+  place-items: center;
+  min-height: 76px;
+  padding: 15px 18px;
+  border: 1px solid rgba(215, 226, 234, 0.16);
+  border-radius: 20px;
+  background: rgba(215, 226, 234, 0.045);
+  color: rgba(215, 226, 234, 0.72);
+  font-size: clamp(0.72rem, 1vw, 0.88rem);
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+}
+
 .orbital {
   position: absolute;
   z-index: 2;
-  object-fit: contain;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(215, 226, 234, 0.18);
+  border-radius: clamp(18px, 2.2vw, 32px);
+  object-fit: cover;
   filter: drop-shadow(0 30px 36px rgba(0, 0, 0, 0.38));
 }
 
 .orbital-moon {
-  width: clamp(110px, 15vw, 220px);
+  width: clamp(150px, 18vw, 280px);
   top: 7%;
   left: 3%;
 }
 
 .orbital-gem {
-  width: clamp(100px, 13vw, 185px);
+  width: clamp(145px, 17vw, 260px);
   bottom: 8%;
   left: 10%;
 }
 
 .orbital-lego {
-  width: clamp(110px, 15vw, 220px);
+  width: clamp(150px, 18vw, 280px);
   top: 6%;
   right: 3%;
 }
 
 .orbital-cluster {
-  width: clamp(120px, 16vw, 230px);
+  width: clamp(145px, 17vw, 260px);
   right: 9%;
   bottom: 7%;
 }
@@ -435,7 +460,7 @@ nav > a:not(.nav-mark):hover {
   font-size: clamp(1.2rem, 2vw, 2rem);
   font-weight: 600;
   letter-spacing: -0.025em;
-  text-transform: uppercase;
+  line-height: 1.28;
 }
 
 .service-row p {
@@ -545,7 +570,7 @@ nav > a:not(.nav-mark):hover {
 .project-gallery {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  grid-template-rows: minmax(0, 1.55fr) minmax(0, 0.75fr);
   gap: 12px;
   height: min(610px, 61vh);
   padding: 8px;
@@ -569,9 +594,10 @@ nav > a:not(.nav-mark):hover {
 
 .project-stack {
   display: grid;
-  grid-template-rows: 0.8fr 1.2fr;
+  grid-template-columns: 1fr 1fr;
   gap: 12px;
   min-width: 0;
+  min-height: 0;
 }
 
 .project-gallery img {
@@ -584,6 +610,7 @@ nav > a:not(.nav-mark):hover {
 
 .project-hero-image {
   min-width: 0;
+  min-height: 0;
 }
 
 footer {
@@ -723,12 +750,12 @@ footer > a:hover {
   }
 
   .portrait-wrap {
-    bottom: 10%;
-    width: min(84vw, 380px);
+    bottom: 23%;
+    width: min(90vw, 470px);
   }
 
   .available-chip {
-    top: 68%;
+    top: 72%;
     right: -2%;
     font-size: 0.56rem;
   }
@@ -763,6 +790,14 @@ footer > a:hover {
 
   .about-content {
     width: 100%;
+  }
+
+  .about-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .about-facts span {
+    min-height: 58px;
   }
 
   .orbital {
@@ -821,7 +856,7 @@ footer > a:hover {
   }
 
   .project-gallery {
-    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
     height: 58vh;
   }
 
