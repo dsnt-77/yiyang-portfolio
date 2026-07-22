@@ -913,7 +913,7 @@ function Footer() {
   return (
     <footer id="contact">
       <div className="footer-orbit" aria-hidden="true" />
-      <p>想聊聊 AI、产品或设计？</p>
+      <p>期待被有想法的人看见，也在寻找属于我的下一份机会。</p>
       <div
         className={`footer-talk-stage ${particleActive ? "is-active" : ""} ${
           talkHovered ? "is-title-hovered" : ""
