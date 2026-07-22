@@ -478,18 +478,24 @@ nav > a:not(.nav-mark):hover {
 .reel-row {
   width: max-content;
   display: flex;
-  gap: 12px;
-  margin-bottom: 12px;
+  align-items: center;
+  gap: clamp(12px, 1.2vw, 18px);
+  margin-bottom: clamp(12px, 1.2vw, 18px);
   will-change: transform;
 }
 
 .reel-row img {
-  width: clamp(280px, 28vw, 430px);
-  height: clamp(180px, 18vw, 276px);
+  width: clamp(330px, 33vw, 560px);
+  height: clamp(210px, 22vw, 350px);
   flex: 0 0 auto;
   border-radius: clamp(20px, 2vw, 30px);
   object-fit: cover;
   background: #171717;
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.28);
+}
+
+.reel-row img.is-portrait {
+  width: clamp(170px, 18vw, 285px);
 }
 
 .about {

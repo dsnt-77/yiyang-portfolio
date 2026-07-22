@@ -10,22 +10,98 @@ import {
 } from "framer-motion";
 import { CSSProperties, MouseEvent, ReactNode, useEffect, useRef, useState } from "react";
 
-const galleryImages = [
-  "/portfolio/flashlight-hero.jpg",
-  "/portfolio/handwash-hero.jpg",
-  "/portfolio/scooter-hero.jpg",
-  "/portfolio/lounge-hero.jpg",
-  "/portfolio/flashlight-sketch.jpg",
-  "/portfolio/handwash-sketch.jpg",
-  "/portfolio/scooter-sketch.jpg",
-  "/portfolio/lounge-process.jpg",
-  "/portfolio/flashlight-details.jpg",
-  "/portfolio/handwash-details.jpg",
-  "/portfolio/scooter-details.jpg",
-  "/portfolio/lounge-details.jpg",
-  "/portfolio/graphic-works.jpg",
-  "/portfolio/model-works.jpg",
-  "/portfolio/render-works.jpg",
+type GalleryImage = {
+  src: string;
+  kind: "wide" | "portrait";
+  alt: string;
+};
+
+const galleryImages: GalleryImage[] = [
+  {
+    src: "/portfolio/flova-wall-optimized/flova-football-idea-stadium.jpg",
+    kind: "wide",
+    alt: "Flova AI 足球灵感项目封面",
+  },
+  {
+    src: "/portfolio/flova-wall-optimized/flova-agent-canvas-mode.jpg",
+    kind: "wide",
+    alt: "Flova AI Agent Canvas Mode 功能更新封面",
+  },
+  {
+    src: "/portfolio/flova-wall-optimized/flova-football-one-tap.jpg",
+    kind: "wide",
+    alt: "Flova AI 一键生成足球创意封面",
+  },
+  {
+    src: "/portfolio/flova-wall-optimized/flova-best-works-drones.jpg",
+    kind: "portrait",
+    alt: "Flova AI 无人机创作者作品封面",
+  },
+  {
+    src: "/portfolio/flova-wall-optimized/flova-creator-feature-fireworks.jpg",
+    kind: "portrait",
+    alt: "Flova AI 日本创作者特集烟花封面",
+  },
+  {
+    src: "/portfolio/flova-wall-optimized/flova-new-model-asset-library-city.jpg",
+    kind: "portrait",
+    alt: "Flova AI 新模型素材库介绍封面",
+  },
+  {
+    src: "/portfolio/flova-wall-optimized/flova-sushi-tutorial.jpg",
+    kind: "portrait",
+    alt: "Flova AI 寿司教程封面",
+  },
+  {
+    src: "/portfolio/flova-wall-optimized/flova-volcano-new-model.jpg",
+    kind: "portrait",
+    alt: "Flova AI 火山新模型封面",
+  },
+  {
+    src: "/portfolio/flova-wall-optimized/flova-sushi-creator-special.jpg",
+    kind: "wide",
+    alt: "Flova AI 日本寿司创作者特集横版封面",
+  },
+  {
+    src: "/portfolio/flova-wall-optimized/flova-world-cup-timeslip.jpg",
+    kind: "wide",
+    alt: "Flova AI 世界杯时间滑动案例封面",
+  },
+  {
+    src: "/portfolio/flova-wall-optimized/flova-anime-showcase.jpg",
+    kind: "wide",
+    alt: "Flova AI 动漫现实世界案例封面",
+  },
+  {
+    src: "/portfolio/flova-wall-optimized/flova-football-tutorial.jpg",
+    kind: "portrait",
+    alt: "Flova AI 足球教程封面",
+  },
+  {
+    src: "/portfolio/flova-wall-optimized/flova-spacesuit-intro.jpg",
+    kind: "portrait",
+    alt: "Flova AI 太空服全新版本介绍封面",
+  },
+  {
+    src: "/portfolio/flova-wall-optimized/flova-summer-character-reveal.jpg",
+    kind: "portrait",
+    alt: "Flova AI 夏日祭主角展示教程封面",
+  },
+  {
+    src: "/portfolio/flova-wall-optimized/flova-battle-scene-idea.jpg",
+    kind: "portrait",
+    alt: "Flova AI 战斗氛围镜头创意封面",
+  },
+  {
+    src: "/portfolio/flova-wall-optimized/flova-reality-world-tutorial.jpg",
+    kind: "portrait",
+    alt: "Flova AI 现实世界教程封面",
+  },
+  {
+    src: "/portfolio/flova-wall-optimized/flova-seedance-25-coming-soon.jpg",
+    kind: "portrait",
+    alt: "Flova AI Seedance 2.5 品牌视觉封面",
+  },
 ];
 
 const orbitals = [
@@ -57,7 +133,7 @@ const experiences = [
     copy: "雨舟科技 · 2026.07—至今｜每周稳定产出 10 条社媒内容并搭建热点日历；围绕热点与版本更新策划活动，筛选优质作品、邀约创作者入驻展示；跟进用户需求，提交的 2 条产品建议均获采纳。",
   },
   {
-    title: "海外 KOL 协同",
+    title: "海外创作者助理（YouTube）",
     copy: "亿万创想 · 2026.04—2026.07｜负责 KOL 日常邮件、合作优先级与交付排期，参与脚本、剪辑和视觉内容制作；协同运营 YouTube 约 5 万粉丝账号，单条合作约 300 美元，平均播放 7,000+。",
   },
   {
@@ -367,23 +443,35 @@ function MarqueeSection() {
   });
   const rowOneX = useTransform(scrollYProgress, [0, 1], ["-24%", "-4%"]);
   const rowTwoX = useTransform(scrollYProgress, [0, 1], ["-4%", "-24%"]);
-  const firstRow = galleryImages.slice(0, 8);
-  const secondRow = galleryImages.slice(8);
+  const firstRow = galleryImages.slice(0, 9);
+  const secondRow = galleryImages.slice(9);
 
   return (
     <section className="marquee-section" ref={sectionRef} aria-label="作品预览">
       <div className="marquee-label">
-        <span>Selected product explorations</span>
-        <span>2021—2025</span>
+        <span>Selected Flova visuals</span>
+        <span>Content covers / brand moments</span>
       </div>
       <motion.div className="reel-row" style={{ x: rowOneX }}>
-        {[...firstRow, ...firstRow].map((src, index) => (
-          <img key={`${src}-${index}`} src={src} alt="李怡洋作品集项目预览" loading="lazy" />
+        {[...firstRow, ...firstRow].map((image, index) => (
+          <img
+            className={`reel-item is-${image.kind}`}
+            key={`${image.src}-${index}`}
+            src={image.src}
+            alt={image.alt}
+            loading="lazy"
+          />
         ))}
       </motion.div>
       <motion.div className="reel-row" style={{ x: rowTwoX }}>
-        {[...secondRow, ...secondRow].map((src, index) => (
-          <img key={`${src}-${index}`} src={src} alt="李怡洋设计过程与视觉作品" loading="lazy" />
+        {[...secondRow, ...secondRow].map((image, index) => (
+          <img
+            className={`reel-item is-${image.kind}`}
+            key={`${image.src}-${index}`}
+            src={image.src}
+            alt={image.alt}
+            loading="lazy"
+          />
         ))}
       </motion.div>
     </section>
@@ -432,7 +520,7 @@ function AboutSection() {
         <FadeIn delay={0.08} className="about-facts">
           <span>产品设计本科 · GPA 3.6 / 前 10%</span>
           <span>机械设计及其自动化 · 二学位</span>
-          <span>CET-6 · 海外 KOL 沟通</span>
+          <span>CET-6 · 海外产品运营</span>
         </FadeIn>
         <FadeIn delay={0.15}>
           <ContactButton label="联系我" />
