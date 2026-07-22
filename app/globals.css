@@ -146,8 +146,8 @@ nav > a:not(.nav-mark):hover {
   position: absolute;
   z-index: 7;
   left: 50%;
-  top: clamp(122px, 18svh, 190px);
-  width: clamp(390px, 49vw, 760px);
+  top: clamp(128px, 19svh, 198px);
+  width: clamp(350px, 43vw, 660px);
   translate: -50% 0;
   transform-origin: center center;
   transform-style: preserve-3d;
@@ -161,7 +161,12 @@ nav > a:not(.nav-mark):hover {
   width: 100%;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 36px 46px rgba(0, 0, 0, 0.6));
+  filter:
+    drop-shadow(0 0 1px rgba(215, 226, 234, 0.45))
+    drop-shadow(0 0 18px rgba(83, 164, 255, 0.18))
+    drop-shadow(0 36px 46px rgba(0, 0, 0, 0.6));
+  border-radius: 50%;
+  mask-image: radial-gradient(circle at 50% 51%, #000 61%, rgba(0, 0, 0, 0.8) 75%, transparent 92%);
   will-change: transform;
 }
 
@@ -789,7 +794,7 @@ footer > a:hover {
 
   .portrait-wrap {
     top: clamp(138px, 22svh, 210px);
-    width: min(92vw, 650px);
+    width: min(84vw, 610px);
   }
 
   .hero-bottom {
@@ -862,7 +867,7 @@ footer > a:hover {
   .portrait-wrap {
     top: 28%;
     bottom: auto;
-    width: min(112vw, 560px);
+    width: min(104vw, 520px);
   }
 
   .available-chip {
