@@ -115,7 +115,7 @@ const projects: Project[] = [
   {
     name: "视频剪辑案例",
     category: "James Xi AI YouTube / 视频剪辑",
-    color: "#d350ff",
+    color: "#58b7ff",
     cover: "https://www.youtube.com/@aiJamesxi/videos",
     linkLabel: "查看频道",
     images: [
@@ -128,7 +128,7 @@ const projects: Project[] = [
   {
     name: "账号运营案例",
     category: "James Xi × Flova AI / 社媒账号运营",
-    color: "#6dff8d",
+    color: "#69d8ff",
     cover: "https://x.com/Flovaai",
     linkLabel: "查看账号",
     images: [
@@ -245,6 +245,23 @@ function HeroSection() {
       >
         <h1 className="hero-heading">Hi, I&apos;m Yiyang</h1>
       </motion.div>
+
+      <div className="hero-flow-text" aria-hidden="true">
+        <div className="hero-flow-orbit">
+          <div className="hero-flow-row hero-flow-row-one">
+            <span>YANGYANG&apos;S PERSONAL WEBSITE · PORTFOLIO · </span>
+            <span>YANGYANG&apos;S PERSONAL WEBSITE · PORTFOLIO · </span>
+            <span>YANGYANG&apos;S PERSONAL WEBSITE · PORTFOLIO · </span>
+            <span>YANGYANG&apos;S PERSONAL WEBSITE · PORTFOLIO · </span>
+          </div>
+          <div className="hero-flow-row hero-flow-row-two">
+            <span>YANGYANG&apos;S PORTFOLIO WEBSITE · PERSONAL SITE · </span>
+            <span>YANGYANG&apos;S PORTFOLIO WEBSITE · PERSONAL SITE · </span>
+            <span>YANGYANG&apos;S PORTFOLIO WEBSITE · PERSONAL SITE · </span>
+            <span>YANGYANG&apos;S PORTFOLIO WEBSITE · PERSONAL SITE · </span>
+          </div>
+        </div>
+      </div>
 
       <MagneticPortfolio />
 
@@ -474,14 +491,14 @@ const contactMethods: ContactMethod[] = [
     detail: "2656738323@qq.com",
     href: "mailto:2656738323@qq.com",
     particleText: "EMAIL",
-    palette: [202, 255, 292, 326],
+    palette: [198, 208, 218, 184, 42, 278],
   },
   {
     id: "wechat",
     label: "微信",
     detail: "Gnayiyil0618",
     particleText: "WECHAT",
-    palette: [135, 175, 215, 292],
+    palette: [184, 196, 210, 222, 44, 286],
   },
   {
     id: "linkedin",
@@ -489,7 +506,7 @@ const contactMethods: ContactMethod[] = [
     detail: "ChangJiangyy",
     href: "https://www.linkedin.com/in/ChangJiangyy/",
     particleText: "LINKEDIN",
-    palette: [202, 212, 230, 255],
+    palette: [198, 208, 220, 232, 176, 272],
   },
   {
     id: "x",
@@ -497,13 +514,13 @@ const contactMethods: ContactMethod[] = [
     detail: "@Gnaygnayli",
     href: "https://x.com/Gnaygnayli",
     particleText: "X.COM",
-    palette: [0, 202, 255, 292],
+    palette: [194, 204, 216, 228, 40, 282],
   },
 ];
 
 const talkParticle = {
   particleText: "LET'S TALK",
-  palette: [202, 255, 292, 326, 14],
+  palette: [196, 206, 218, 184, 42, 228, 278],
 };
 
 function ParticleWordCanvas({
@@ -578,6 +595,41 @@ function ParticleWordCanvas({
       const { width, height } = setCanvasSize();
       const previousParticles = particles;
       const particleState = particleStateRef.current;
+      const previousLength = Math.max(previousParticles.length, 1);
+
+      if (!particleState.active) {
+        const particleCount = width < 640 ? 900 : 1900;
+        const bandCount = Math.ceil(particleCount / 3);
+        const ambientPalette = [196, 206, 218, 184, 42, 228, 278, 286];
+
+        particles = Array.from({ length: particleCount }, (_, index) => {
+          const band = index % 3;
+          const progress = (Math.floor(index / 3) % bandCount) / bandCount;
+          const previous = previousParticles[index % previousLength];
+          const wave = Math.sin(progress * Math.PI * 4 + band * 1.7);
+          const x = progress * width + (Math.random() - 0.5) * width * 0.08;
+          const y =
+            height * (0.42 + (band - 1) * 0.14) +
+            wave * height * 0.055 +
+            (Math.random() - 0.5) * height * 0.12;
+
+          return {
+            x: previous?.x ?? x,
+            y: previous?.y ?? y,
+            vx: 0,
+            vy: 0,
+            homeX: x,
+            homeY: y,
+            radius: width < 640 ? 0.95 : 1.08 + Math.random() * 0.34,
+            hue: ambientPalette[index % ambientPalette.length],
+            seed: Math.random() * Math.PI * 2,
+            alpha: 0.32 + Math.random() * 0.34,
+          };
+        });
+
+        return;
+      }
+
       const buffer = document.createElement("canvas");
       const bufferContext = buffer.getContext("2d", { willReadFrequently: true });
 
@@ -615,7 +667,7 @@ function ParticleWordCanvas({
       particles = rawTargets
         .filter((_, index) => index % stride === 0)
         .map((target, index) => {
-          const previous = previousParticles[index % Math.max(previousParticles.length, 1)];
+          const previous = previousParticles[index % previousLength];
           const hue = particleState.palette[index % particleState.palette.length];
 
           return {
@@ -663,15 +715,23 @@ function ParticleWordCanvas({
       const rect = canvas.getBoundingClientRect();
       const width = Math.max(1, Math.floor(rect.width));
       const height = Math.max(1, Math.floor(rect.height));
+      const particleState = particleStateRef.current;
+      const isAmbient = !particleState.active;
 
       context.clearRect(0, 0, width, height);
       context.globalCompositeOperation = "lighter";
 
       particles.forEach((particle) => {
-        const homeDx = particle.homeX - particle.x;
-        const homeDy = particle.homeY - particle.y;
-        particle.vx += homeDx * 0.024;
-        particle.vy += homeDy * 0.024;
+        if (isAmbient) {
+          const drift = 0.028 + (Math.sin(particle.seed) * 0.5 + 0.5) * 0.045;
+          particle.vx += drift;
+          particle.vy += Math.sin(time * 0.0014 + particle.seed + particle.x * 0.012) * 0.018;
+        } else {
+          const homeDx = particle.homeX - particle.x;
+          const homeDy = particle.homeY - particle.y;
+          particle.vx += homeDx * 0.024;
+          particle.vy += homeDy * 0.024;
+        }
 
         if (pointer.inside) {
           const dx = particle.x - pointer.x;
@@ -699,13 +759,27 @@ function ParticleWordCanvas({
           }
         });
 
-        particle.vx *= 0.84;
-        particle.vy *= 0.84;
+        particle.vx *= isAmbient ? 0.92 : 0.84;
+        particle.vy *= isAmbient ? 0.9 : 0.84;
         particle.x += particle.vx;
         particle.y += particle.vy;
 
-        const twinkle = 58 + Math.sin(time * 0.003 + particle.seed) * 9;
-        context.fillStyle = `hsla(${particle.hue}, 96%, ${twinkle}%, ${particle.alpha})`;
+        if (isAmbient && particle.x > width + 24) {
+          particle.x = -24;
+          particle.y = particle.homeY + (Math.random() - 0.5) * height * 0.08;
+          particle.vx = 0;
+          particle.vy = 0;
+        }
+
+        if (isAmbient && (particle.y < -24 || particle.y > height + 24)) {
+          particle.y = particle.homeY;
+          particle.vy = 0;
+        }
+
+        const twinkle = (isAmbient ? 54 : 58) + Math.sin(time * 0.003 + particle.seed) * (isAmbient ? 14 : 9);
+        const saturation = isAmbient ? 88 : 96;
+        const alpha = isAmbient ? particle.alpha * 0.82 : particle.alpha;
+        context.fillStyle = `hsla(${particle.hue}, ${saturation}%, ${twinkle}%, ${alpha})`;
         context.beginPath();
         context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
         context.fill();
@@ -760,7 +834,7 @@ function ParticleWordCanvas({
 
   return (
     <canvas
-      className={`footer-talk-particles ${active ? "is-visible" : ""}`}
+      className={`footer-talk-particles ${active ? "is-visible" : "is-ambient"}`}
       ref={canvasRef}
       aria-hidden="true"
     />
