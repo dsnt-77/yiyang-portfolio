@@ -479,7 +479,7 @@ const contactMethods: ContactMethod[] = [
   {
     id: "wechat",
     label: "微信",
-    detail: "微信号待补充",
+    detail: "Gnayiyil0618",
     particleText: "WECHAT",
     palette: [135, 175, 215, 292],
   },
@@ -770,6 +770,7 @@ function ParticleWordCanvas({
 function Footer() {
   const [activeContactId, setActiveContactId] = useState(contactMethods[0].id);
   const [particleTarget, setParticleTarget] = useState<"idle" | "talk" | string>("idle");
+  const [talkHovered, setTalkHovered] = useState(false);
   const activeContact =
     contactMethods.find((method) => method.id === activeContactId) ?? contactMethods[0];
   const activeParticleContact = contactMethods.find((method) => method.id === particleTarget);
@@ -787,10 +788,22 @@ function Footer() {
       <div className="footer-orbit" aria-hidden="true" />
       <p>想聊聊 AI、产品或设计？</p>
       <div
-        className={`footer-talk-stage ${particleActive ? "is-active" : ""}`}
-        onFocus={() => setParticleTarget("talk")}
-        onMouseEnter={() => setParticleTarget("talk")}
-        onMouseLeave={() => setParticleTarget("idle")}
+        className={`footer-talk-stage ${particleActive ? "is-active" : ""} ${
+          talkHovered ? "is-title-hovered" : ""
+        }`}
+        onBlur={() => setTalkHovered(false)}
+        onFocus={() => {
+          setTalkHovered(true);
+          setParticleTarget("talk");
+        }}
+        onMouseEnter={() => {
+          setTalkHovered(true);
+          setParticleTarget("talk");
+        }}
+        onMouseLeave={() => {
+          setTalkHovered(false);
+          setParticleTarget("idle");
+        }}
       >
         <span className="footer-talk-ghost">Let&apos;s talk</span>
         <ParticleWordCanvas active={particleActive} palette={particlePalette} word={particleWord} />

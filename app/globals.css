@@ -789,17 +789,33 @@ footer > p {
 }
 
 .footer-talk-ghost {
+  color: rgba(215, 226, 234, 0.7);
   opacity: 0.08;
   filter: blur(0.2px);
-  transition: opacity 220ms ease, filter 220ms ease, text-shadow 220ms ease;
+  transition:
+    color 220ms ease,
+    opacity 220ms ease,
+    filter 220ms ease,
+    text-shadow 220ms ease;
 }
 
 .footer-talk-stage.is-active .footer-talk-ghost {
-  opacity: 0.86;
-  filter: blur(0);
+  color: rgba(215, 226, 234, 0.44);
+  opacity: 0.16;
+  filter: blur(0.2px);
   text-shadow:
-    0 0 24px rgba(215, 226, 234, 0.18),
-    0 0 72px rgba(189, 71, 255, 0.26);
+    0 0 28px rgba(215, 226, 234, 0.06),
+    0 0 72px rgba(189, 71, 255, 0.16);
+}
+
+.footer-talk-stage.is-title-hovered .footer-talk-ghost {
+  color: rgba(202, 213, 224, 0.34);
+  opacity: 0.24;
+  filter: blur(0.4px) saturate(0.82);
+  text-shadow:
+    0 0 34px rgba(215, 226, 234, 0.08),
+    0 0 86px rgba(156, 73, 255, 0.24),
+    0 0 140px rgba(60, 130, 255, 0.1);
 }
 
 .footer-talk-link {
@@ -827,6 +843,10 @@ footer > p {
 .footer-talk-particles.is-visible {
   opacity: 0.94;
   transform: scale(1);
+}
+
+.footer-talk-stage.is-title-hovered .footer-talk-particles.is-visible {
+  opacity: 0.98;
 }
 
 .footer-talk-stage::after {
