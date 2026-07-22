@@ -721,12 +721,12 @@ nav > a:not(.nav-mark):hover {
 
 footer {
   position: relative;
-  min-height: 85svh;
+  min-height: 92svh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 100px 24px 28px;
+  padding: 92px 24px 28px;
   overflow: hidden;
   text-align: center;
   isolation: isolate;
@@ -753,7 +753,7 @@ footer::before {
 }
 
 footer > p,
-footer > a,
+.footer-talk-stage,
 .contact-interaction,
 .footer-meta {
   position: relative;
@@ -767,41 +767,108 @@ footer > p {
   text-transform: uppercase;
 }
 
-footer > a {
-  color: #d7e2ea;
-  font-size: clamp(4.5rem, 14vw, 13rem);
-  font-weight: 900;
-  letter-spacing: -0.075em;
-  line-height: 1;
-  text-transform: uppercase;
-  transition: color 180ms ease;
+.footer-talk-stage {
+  width: min(1240px, 96vw);
+  height: clamp(172px, 22vw, 286px);
+  display: grid;
+  place-items: center;
+  margin-top: 6px;
+  cursor: pointer;
 }
 
-footer > a:hover {
-  color: #c657ff;
+.footer-talk-ghost,
+.footer-talk-link {
+  grid-area: 1 / 1;
+  color: #d7e2ea;
+  font-size: clamp(4.8rem, 13.2vw, 12.6rem);
+  font-weight: 900;
+  letter-spacing: -0.075em;
+  line-height: 0.82;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.footer-talk-ghost {
+  opacity: 0.08;
+  filter: blur(0.2px);
+  transition: opacity 220ms ease, filter 220ms ease, text-shadow 220ms ease;
+}
+
+.footer-talk-stage.is-active .footer-talk-ghost {
+  opacity: 0.86;
+  filter: blur(0);
+  text-shadow:
+    0 0 24px rgba(215, 226, 234, 0.18),
+    0 0 72px rgba(189, 71, 255, 0.26);
+}
+
+.footer-talk-link {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: transparent;
+  z-index: 5;
+}
+
+.footer-talk-particles {
+  position: absolute;
+  z-index: 4;
+  inset: -12% -3%;
+  width: 106%;
+  height: 124%;
+  opacity: 0;
+  transform: scale(0.96);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transition: opacity 240ms ease, transform 260ms ease;
+}
+
+.footer-talk-particles.is-visible {
+  opacity: 0.94;
+  transform: scale(1);
+}
+
+.footer-talk-stage::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 10% 14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184, 0, 168, 0.18), transparent 62%);
+  filter: blur(32px);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.footer-talk-stage.is-active::after {
+  opacity: 1;
 }
 
 .contact-interaction {
-  width: min(980px, 92vw);
-  margin: clamp(20px, 3vw, 34px) auto 0;
+  width: min(860px, 92vw);
+  margin: clamp(6px, 1.8vw, 22px) auto 0;
   display: grid;
   justify-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .contact-switcher {
   display: inline-flex;
-  gap: 8px;
-  padding: 6px;
-  border: 1px solid rgba(215, 226, 234, 0.14);
-  border-radius: 999px;
-  background: rgba(215, 226, 234, 0.045);
-  backdrop-filter: blur(12px);
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(8px, 1.4vw, 18px);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
 }
 
 .contact-choice {
-  min-width: 70px;
-  padding: 9px 16px;
+  position: relative;
+  min-width: 76px;
+  padding: 12px 18px;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -811,46 +878,35 @@ footer > a:hover {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  transition: color 180ms ease, background 180ms ease, transform 180ms ease;
+  overflow: hidden;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.contact-choice::before {
+  content: "";
+  position: absolute;
+  inset: -54% -35%;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(198, 87, 255, 0.5), rgba(124, 174, 255, 0.16) 38%, transparent 68%);
+  opacity: 0;
+  filter: blur(12px);
+  transition: opacity 180ms ease;
+}
+
+.contact-choice span {
+  position: relative;
+  z-index: 1;
 }
 
 .contact-choice:hover,
 .contact-choice.is-active {
-  background: linear-gradient(123deg, rgba(182, 0, 168, 0.88), rgba(120, 55, 210, 0.82));
   color: #fff;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
-.contact-particle-panel {
-  position: relative;
-  width: 100%;
-  height: clamp(92px, 13vw, 145px);
-  overflow: hidden;
-  border: 1px solid rgba(215, 226, 234, 0.13);
-  border-radius: 999px;
-  background:
-    radial-gradient(circle at 20% 50%, rgba(124, 174, 255, 0.16), transparent 32%),
-    radial-gradient(circle at 80% 50%, rgba(211, 80, 255, 0.16), transparent 34%),
-    rgba(215, 226, 234, 0.026);
-  box-shadow: inset 0 0 28px rgba(215, 226, 234, 0.035);
-}
-
-.contact-particle-panel::before {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  border-radius: inherit;
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  pointer-events: none;
-}
-
-.contact-particle-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  cursor: crosshair;
-  mix-blend-mode: screen;
+.contact-choice:hover::before,
+.contact-choice.is-active::before {
+  opacity: 1;
 }
 
 .contact-detail {
@@ -1082,11 +1138,17 @@ footer > a:hover {
 
   .contact-interaction {
     width: 100%;
-    margin-top: 18px;
+    margin-top: 14px;
   }
 
-  .contact-particle-panel {
-    height: 90px;
+  .footer-talk-stage {
+    width: 100%;
+    height: 150px;
+  }
+
+  .footer-talk-ghost,
+  .footer-talk-link {
+    font-size: clamp(3.4rem, 20vw, 6.7rem);
   }
 }
 
@@ -1104,7 +1166,11 @@ footer > a:hover {
     transition-duration: 0.01ms !important;
   }
 
-  .contact-particle-panel {
+  .footer-talk-particles {
     display: none;
+  }
+
+  .footer-talk-ghost {
+    opacity: 0.86;
   }
 }

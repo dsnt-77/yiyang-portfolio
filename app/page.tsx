@@ -483,17 +483,46 @@ const contactMethods: ContactMethod[] = [
     particleText: "WECHAT",
     palette: [135, 175, 215, 292],
   },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    detail: "ChangJiangyy",
+    href: "https://www.linkedin.com/in/ChangJiangyy/",
+    particleText: "LINKEDIN",
+    palette: [202, 212, 230, 255],
+  },
+  {
+    id: "x",
+    label: "X",
+    detail: "@Gnaygnayli",
+    href: "https://x.com/Gnaygnayli",
+    particleText: "X.COM",
+    palette: [0, 202, 255, 292],
+  },
 ];
 
-function ContactParticleBar({ method }: { method: ContactMethod }) {
+const talkParticle = {
+  particleText: "LET'S TALK",
+  palette: [202, 255, 292, 326, 14],
+};
+
+function ParticleWordCanvas({
+  active,
+  palette,
+  word,
+}: {
+  active: boolean;
+  palette: number[];
+  word: string;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const methodRef = useRef(method);
+  const particleStateRef = useRef({ active, palette, word });
   const rebuildRef = useRef<() => void>(() => undefined);
 
   useEffect(() => {
-    methodRef.current = method;
+    particleStateRef.current = { active, palette, word };
     rebuildRef.current();
-  }, [method]);
+  }, [active, palette, word]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -535,8 +564,8 @@ function ContactParticleBar({ method }: { method: ContactMethod }) {
     function setCanvasSize() {
       const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const width = Math.min(1200, Math.max(1, Math.floor(rect.width)));
-      const height = Math.min(220, Math.max(1, Math.floor(rect.height)));
+      const width = Math.min(1600, Math.max(1, Math.floor(rect.width)));
+      const height = Math.min(340, Math.max(1, Math.floor(rect.height)));
 
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
@@ -548,7 +577,7 @@ function ContactParticleBar({ method }: { method: ContactMethod }) {
     function buildParticles() {
       const { width, height } = setCanvasSize();
       const previousParticles = particles;
-      const activeMethod = methodRef.current;
+      const particleState = particleStateRef.current;
       const buffer = document.createElement("canvas");
       const bufferContext = buffer.getContext("2d", { willReadFrequently: true });
 
@@ -563,12 +592,12 @@ function ContactParticleBar({ method }: { method: ContactMethod }) {
       bufferContext.textAlign = "center";
       bufferContext.textBaseline = "middle";
 
-      const fontSize = Math.min(width / (activeMethod.particleText.length * 0.7), height * 0.58);
+      const fontSize = Math.min(width / (particleState.word.length * 0.56), height * 0.72);
       bufferContext.font = `900 ${fontSize}px Kanit, Arial, sans-serif`;
-      bufferContext.fillText(activeMethod.particleText, width / 2, height / 2);
+      bufferContext.fillText(particleState.word, width / 2, height / 2);
 
       const imageData = bufferContext.getImageData(0, 0, width, height).data;
-      const sampleGap = width < 640 ? 6 : 7;
+      const sampleGap = width < 640 ? 6 : 8;
       const rawTargets: Array<{ x: number; y: number }> = [];
 
       for (let y = 0; y < height; y += sampleGap) {
@@ -581,22 +610,22 @@ function ContactParticleBar({ method }: { method: ContactMethod }) {
         }
       }
 
-      const maxParticles = width < 640 ? 820 : 1400;
+      const maxParticles = width < 640 ? 1250 : 3200;
       const stride = Math.max(1, Math.ceil(rawTargets.length / maxParticles));
       particles = rawTargets
         .filter((_, index) => index % stride === 0)
         .map((target, index) => {
           const previous = previousParticles[index % Math.max(previousParticles.length, 1)];
-          const hue = activeMethod.palette[index % activeMethod.palette.length];
+          const hue = particleState.palette[index % particleState.palette.length];
 
           return {
-            x: previous?.x ?? target.x + (Math.random() - 0.5) * 120,
-            y: previous?.y ?? target.y + (Math.random() - 0.5) * 60,
+            x: previous?.x ?? target.x + (Math.random() - 0.5) * width * 0.22,
+            y: previous?.y ?? target.y + (Math.random() - 0.5) * height * 0.42,
             vx: 0,
             vy: 0,
             homeX: target.x,
             homeY: target.y,
-            radius: width < 640 ? 1.15 : 1.35,
+            radius: width < 640 ? 1.1 : 1.45,
             hue,
             seed: Math.random() * Math.PI * 2,
             alpha: 0.72 + Math.random() * 0.28,
@@ -648,10 +677,10 @@ function ContactParticleBar({ method }: { method: ContactMethod }) {
           const dx = particle.x - pointer.x;
           const dy = particle.y - pointer.y;
           const distance = Math.hypot(dx, dy) || 1;
-          const influence = Math.max(0, 1 - distance / 95);
+          const influence = Math.max(0, 1 - distance / 138);
 
           if (influence > 0) {
-            const force = influence * influence * 6.8;
+            const force = influence * influence * 7.6;
             particle.vx += (dx / distance) * force;
             particle.vy += (dy / distance) * force;
           }
@@ -714,51 +743,81 @@ function ContactParticleBar({ method }: { method: ContactMethod }) {
     animationFrame = requestAnimationFrame(draw);
 
     window.addEventListener("resize", handleResize);
-    canvas.addEventListener("pointermove", handlePointerMove);
-    canvas.addEventListener("pointerleave", handlePointerLeave);
-    canvas.addEventListener("pointerdown", handlePointerDown);
+    window.addEventListener("pointermove", handlePointerMove);
+    window.addEventListener("pointerleave", handlePointerLeave);
+    window.addEventListener("pointerdown", handlePointerDown);
 
     return () => {
       cancelAnimationFrame(animationFrame);
       cancelAnimationFrame(resizeFrame);
       rebuildRef.current = () => undefined;
       window.removeEventListener("resize", handleResize);
-      canvas.removeEventListener("pointermove", handlePointerMove);
-      canvas.removeEventListener("pointerleave", handlePointerLeave);
-      canvas.removeEventListener("pointerdown", handlePointerDown);
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerleave", handlePointerLeave);
+      window.removeEventListener("pointerdown", handlePointerDown);
     };
   }, []);
 
-  return <canvas className="contact-particle-canvas" ref={canvasRef} aria-hidden="true" />;
+  return (
+    <canvas
+      className={`footer-talk-particles ${active ? "is-visible" : ""}`}
+      ref={canvasRef}
+      aria-hidden="true"
+    />
+  );
 }
 
 function Footer() {
   const [activeContactId, setActiveContactId] = useState(contactMethods[0].id);
+  const [particleTarget, setParticleTarget] = useState<"idle" | "talk" | string>("idle");
   const activeContact =
     contactMethods.find((method) => method.id === activeContactId) ?? contactMethods[0];
+  const activeParticleContact = contactMethods.find((method) => method.id === particleTarget);
+  const particleWord = activeParticleContact?.particleText ?? talkParticle.particleText;
+  const particlePalette = activeParticleContact?.palette ?? talkParticle.palette;
+  const particleActive = particleTarget !== "idle";
+
+  function showContactParticles(method: ContactMethod) {
+    setActiveContactId(method.id);
+    setParticleTarget(method.id);
+  }
 
   return (
     <footer id="contact">
       <div className="footer-orbit" aria-hidden="true" />
       <p>想聊聊 AI、产品或设计？</p>
-      <a href="mailto:2656738323@qq.com">Let&apos;s talk</a>
-      <div className="contact-interaction" aria-label="联系方式粒子互动">
+      <div
+        className={`footer-talk-stage ${particleActive ? "is-active" : ""}`}
+        onFocus={() => setParticleTarget("talk")}
+        onMouseEnter={() => setParticleTarget("talk")}
+        onMouseLeave={() => setParticleTarget("idle")}
+      >
+        <span className="footer-talk-ghost">Let&apos;s talk</span>
+        <ParticleWordCanvas active={particleActive} palette={particlePalette} word={particleWord} />
+        <a className="footer-talk-link" href="mailto:2656738323@qq.com">
+          Let&apos;s talk
+        </a>
+      </div>
+      <div
+        className="contact-interaction"
+        aria-label="联系方式粒子互动"
+        onMouseLeave={() => setParticleTarget("idle")}
+      >
         <div className="contact-switcher" role="tablist" aria-label="选择联系方式">
           {contactMethods.map((method) => (
             <button
               aria-selected={method.id === activeContact.id}
               className={`contact-choice ${method.id === activeContact.id ? "is-active" : ""}`}
               key={method.id}
-              onClick={() => setActiveContactId(method.id)}
+              onClick={() => showContactParticles(method)}
+              onFocus={() => showContactParticles(method)}
+              onMouseEnter={() => showContactParticles(method)}
               role="tab"
               type="button"
             >
-              {method.label}
+              <span>{method.label}</span>
             </button>
           ))}
-        </div>
-        <div className="contact-particle-panel">
-          <ContactParticleBar method={activeContact} />
         </div>
         {activeContact.href ? (
           <a className="contact-detail" href={activeContact.href}>
