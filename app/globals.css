@@ -145,10 +145,10 @@ nav > a:not(.nav-mark):hover {
 .hero-flow-text {
   position: absolute;
   z-index: 6;
-  top: clamp(160px, 25svh, 260px);
+  top: clamp(148px, 23svh, 248px);
   left: 50%;
-  width: min(1480px, 142vw);
-  height: clamp(210px, 27vw, 370px);
+  width: min(2300px, 168vw);
+  height: clamp(280px, 34vw, 480px);
   translate: -50% 0;
   overflow: hidden;
   pointer-events: none;
@@ -192,10 +192,10 @@ nav > a:not(.nav-mark):hover {
   display: flex;
   width: max-content;
   color: rgba(215, 226, 234, 0.105);
-  font-size: clamp(3.5rem, 8.7vw, 10.8rem);
+  font-size: clamp(5.4rem, 11.4vw, 15rem);
   font-weight: 900;
-  letter-spacing: -0.07em;
-  line-height: 0.82;
+  letter-spacing: -0.018em;
+  line-height: 0.88;
   text-transform: uppercase;
   white-space: nowrap;
   text-shadow:
@@ -207,16 +207,16 @@ nav > a:not(.nav-mark):hover {
 
 .hero-flow-row span {
   display: block;
-  padding-right: 0.22em;
+  padding-right: 0.48em;
 }
 
 .hero-flow-row-one {
-  top: 11%;
+  top: 4%;
   animation: hero-flow-left 26s linear infinite;
 }
 
 .hero-flow-row-two {
-  bottom: 10%;
+  bottom: 4%;
   color: rgba(215, 226, 234, 0.085);
   animation: hero-flow-right 30s linear infinite;
 }
@@ -1067,9 +1067,9 @@ footer > p {
   }
 
   .hero-flow-text {
-    top: clamp(190px, 27svh, 270px);
-    width: 168vw;
-    height: clamp(180px, 34vw, 300px);
+    top: clamp(176px, 26svh, 270px);
+    width: 190vw;
+    height: clamp(220px, 44vw, 380px);
     opacity: 0.8;
   }
 
@@ -1147,13 +1147,14 @@ footer > p {
 
   .hero-flow-text {
     top: 32%;
-    width: 190vw;
-    height: 190px;
+    width: 220vw;
+    height: 220px;
     opacity: 0.66;
   }
 
   .hero-flow-row {
-    font-size: 4.4rem;
+    font-size: clamp(4.8rem, 22vw, 6.8rem);
+    letter-spacing: -0.01em;
   }
 
   .portrait-wrap {
