@@ -220,6 +220,59 @@ function MagneticPortfolio() {
   );
 }
 
+function CustomCursor() {
+  const cursorX = useMotionValue(-120);
+  const cursorY = useMotionValue(-120);
+  const smoothX = useSpring(cursorX, { stiffness: 560, damping: 42, mass: 0.22 });
+  const smoothY = useSpring(cursorY, { stiffness: 560, damping: 42, mass: 0.22 });
+  const [isVisible, setIsVisible] = useState(false);
+  const [isInteractive, setIsInteractive] = useState(false);
+
+  useEffect(() => {
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+    if (!finePointer.matches) {
+      return;
+    }
+
+    const interactiveSelector =
+      "a, button, input, textarea, select, [role='button'], [role='tab'], .footer-talk-stage, .project-gallery";
+
+    function handlePointerMove(event: PointerEvent) {
+      const target = event.target;
+
+      cursorX.set(event.clientX);
+      cursorY.set(event.clientY);
+      setIsVisible(true);
+      setIsInteractive(target instanceof Element && Boolean(target.closest(interactiveSelector)));
+    }
+
+    function handlePointerLeave() {
+      setIsVisible(false);
+    }
+
+    window.addEventListener("pointermove", handlePointerMove);
+    document.documentElement.addEventListener("pointerleave", handlePointerLeave);
+
+    return () => {
+      window.removeEventListener("pointermove", handlePointerMove);
+      document.documentElement.removeEventListener("pointerleave", handlePointerLeave);
+    };
+  }, [cursorX, cursorY]);
+
+  return (
+    <motion.div
+      className={`site-cursor ${isVisible ? "is-visible" : ""} ${
+        isInteractive ? "is-interactive" : ""
+      }`}
+      style={{ x: smoothX, y: smoothY }}
+      aria-hidden="true"
+    >
+      <span />
+    </motion.div>
+  );
+}
+
 function HeroSection() {
   const [activeSignal, setActiveSignal] = useState(heroSignals[0]);
 
@@ -491,14 +544,14 @@ const contactMethods: ContactMethod[] = [
     detail: "2656738323@qq.com",
     href: "mailto:2656738323@qq.com",
     particleText: "EMAIL",
-    palette: [198, 208, 218, 184, 42, 278],
+    palette: [198, 208, 218, 184, 352, 278],
   },
   {
     id: "wechat",
     label: "微信",
     detail: "Gnayiyil0618",
     particleText: "WECHAT",
-    palette: [184, 196, 210, 222, 44, 286],
+    palette: [184, 196, 210, 222, 2, 286],
   },
   {
     id: "linkedin",
@@ -514,13 +567,13 @@ const contactMethods: ContactMethod[] = [
     detail: "@Gnaygnayli",
     href: "https://x.com/Gnaygnayli",
     particleText: "X.COM",
-    palette: [194, 204, 216, 228, 40, 282],
+    palette: [194, 204, 216, 228, 350, 282],
   },
 ];
 
 const talkParticle = {
   particleText: "LET'S TALK",
-  palette: [196, 206, 218, 184, 42, 228, 278],
+  palette: [196, 206, 218, 184, 352, 228, 278],
 };
 
 function ParticleWordCanvas({
@@ -600,7 +653,7 @@ function ParticleWordCanvas({
       if (!particleState.active) {
         const particleCount = width < 640 ? 900 : 1900;
         const bandCount = Math.ceil(particleCount / 3);
-        const ambientPalette = [196, 206, 218, 184, 42, 228, 278, 286];
+        const ambientPalette = [196, 206, 218, 184, 352, 228, 278, 286];
 
         particles = Array.from({ length: particleCount }, (_, index) => {
           const band = index % 3;
@@ -926,6 +979,7 @@ function Footer() {
 export default function Home() {
   return (
     <main>
+      <CustomCursor />
       <HeroSection />
       <MarqueeSection />
       <AboutSection />
