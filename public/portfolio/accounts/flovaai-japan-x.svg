@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" role="img" aria-label="Flova AI Japan X account operation cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12070b"/>
+      <stop offset="0.5" stop-color="#08090d"/>
+      <stop offset="1" stop-color="#190827"/>
+    </linearGradient>
+    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff4f7f"/>
+      <stop offset="0.55" stop-color="#d350ff"/>
+      <stop offset="1" stop-color="#7caeff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="810" rx="56" fill="url(#bg)"/>
+  <rect x="76" y="70" width="1288" height="668" rx="48" fill="#0b0d12" stroke="#d7e2ea" stroke-opacity="0.25" stroke-width="2"/>
+  <rect x="118" y="118" width="1204" height="232" rx="36" fill="url(#pink)" opacity="0.88"/>
+  <circle cx="238" cy="352" r="82" fill="#0b0d12" stroke="#f4f8fb" stroke-width="8"/>
+  <text x="218" y="382" fill="#f4f8fb" font-family="Arial, sans-serif" font-size="82" font-weight="900">F</text>
+  <text x="340" y="425" fill="#f4f8fb" font-family="Arial, sans-serif" font-size="78" font-weight="900" letter-spacing="-2">Flova AI Japan</text>
+  <text x="342" y="472" fill="#8e98a3" font-family="Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="4">@Flovaai_Japan · X HOMEPAGE</text>
+  <g transform="translate(340 536)">
+    <rect width="238" height="78" rx="26" fill="#151722" stroke="#d7e2ea" stroke-opacity="0.14"/>
+    <text x="30" y="49" fill="#d7e2ea" font-family="Arial, sans-serif" font-size="24" font-weight="800">日区内容</text>
+  </g>
+  <g transform="translate(604 536)">
+    <rect width="238" height="78" rx="26" fill="#151722" stroke="#d7e2ea" stroke-opacity="0.14"/>
+    <text x="30" y="49" fill="#d7e2ea" font-family="Arial, sans-serif" font-size="24" font-weight="800">本土热点</text>
+  </g>
+  <g transform="translate(868 536)">
+    <rect width="238" height="78" rx="26" fill="#151722" stroke="#d7e2ea" stroke-opacity="0.14"/>
+    <text x="30" y="49" fill="#d7e2ea" font-family="Arial, sans-serif" font-size="24" font-weight="800">社媒宣发</text>
+  </g>
+  <text x="118" y="672" fill="#d7e2ea" font-family="Arial, sans-serif" font-size="30" font-weight="800">X / Flova AI 日本账号运营</text>
+  <text x="1150" y="176" fill="#071015" font-family="Arial, sans-serif" font-size="88" font-weight="900">𝕏</text>
+</svg>

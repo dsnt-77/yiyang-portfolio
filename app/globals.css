@@ -162,11 +162,9 @@ nav > a:not(.nav-mark):hover {
   height: auto;
   object-fit: contain;
   filter:
-    drop-shadow(0 0 1px rgba(215, 226, 234, 0.45))
-    drop-shadow(0 0 18px rgba(83, 164, 255, 0.18))
+    drop-shadow(0 0 1px rgba(215, 226, 234, 0.38))
+    drop-shadow(0 0 18px rgba(83, 164, 255, 0.14))
     drop-shadow(0 36px 46px rgba(0, 0, 0, 0.6));
-  border-radius: 50%;
-  mask-image: radial-gradient(circle at 50% 51%, #000 61%, rgba(0, 0, 0, 0.8) 75%, transparent 92%);
   will-change: transform;
 }
 
@@ -489,35 +487,35 @@ nav > a:not(.nav-mark):hover {
 .orbital {
   position: absolute;
   z-index: 2;
-  aspect-ratio: 16 / 9;
-  border: 1px solid rgba(215, 226, 234, 0.18);
-  border-radius: clamp(18px, 2.2vw, 32px);
-  object-fit: cover;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  object-fit: contain;
   filter: drop-shadow(0 30px 36px rgba(0, 0, 0, 0.38));
 }
 
 .orbital-moon {
-  width: clamp(150px, 18vw, 280px);
-  top: 7%;
-  left: 3%;
+  width: clamp(120px, 16vw, 210px);
+  top: 4%;
+  left: 4%;
 }
 
 .orbital-gem {
-  width: clamp(145px, 17vw, 260px);
+  width: clamp(100px, 14vw, 180px);
   bottom: 8%;
   left: 10%;
 }
 
 .orbital-lego {
-  width: clamp(150px, 18vw, 280px);
-  top: 6%;
-  right: 3%;
+  width: clamp(120px, 16vw, 210px);
+  top: 4%;
+  right: 4%;
 }
 
 .orbital-cluster {
-  width: clamp(145px, 17vw, 260px);
-  right: 9%;
-  bottom: 7%;
+  width: clamp(130px, 17vw, 220px);
+  right: 10%;
+  bottom: 8%;
 }
 
 .services {
@@ -674,6 +672,7 @@ nav > a:not(.nav-mark):hover {
 .project-gallery {
   position: relative;
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: minmax(0, 1.55fr) minmax(0, 0.75fr);
   gap: 12px;
   height: min(610px, 61vh);
@@ -696,15 +695,13 @@ nav > a:not(.nav-mark):hover {
   pointer-events: none;
 }
 
-.project-stack {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  min-width: 0;
-  min-height: 0;
+.project-gallery.is-four-up {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
 }
 
 .project-gallery img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   min-height: 0;
@@ -713,8 +710,13 @@ nav > a:not(.nav-mark):hover {
 }
 
 .project-hero-image {
+  grid-column: 1 / -1;
   min-width: 0;
   min-height: 0;
+}
+
+.project-gallery.is-four-up .project-hero-image {
+  grid-column: auto;
 }
 
 footer {
@@ -727,11 +729,13 @@ footer {
   padding: 100px 24px 28px;
   overflow: hidden;
   text-align: center;
+  isolation: isolate;
 }
 
 footer::before {
   content: "";
   position: absolute;
+  z-index: 0;
   inset: 5% 15% 0;
   background: radial-gradient(circle at 50% 50%, rgba(143, 31, 199, 0.32), transparent 54%);
   filter: blur(35px);
@@ -739,6 +743,7 @@ footer::before {
 
 .footer-orbit {
   position: absolute;
+  z-index: 1;
   top: 20%;
   width: min(56vw, 720px);
   aspect-ratio: 1.9;
@@ -749,9 +754,10 @@ footer::before {
 
 footer > p,
 footer > a,
+.contact-interaction,
 .footer-meta {
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 
 footer > p {
@@ -773,6 +779,94 @@ footer > a {
 
 footer > a:hover {
   color: #c657ff;
+}
+
+.contact-interaction {
+  width: min(980px, 92vw);
+  margin: clamp(20px, 3vw, 34px) auto 0;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+
+.contact-switcher {
+  display: inline-flex;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid rgba(215, 226, 234, 0.14);
+  border-radius: 999px;
+  background: rgba(215, 226, 234, 0.045);
+  backdrop-filter: blur(12px);
+}
+
+.contact-choice {
+  min-width: 70px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(215, 226, 234, 0.58);
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.contact-choice:hover,
+.contact-choice.is-active {
+  background: linear-gradient(123deg, rgba(182, 0, 168, 0.88), rgba(120, 55, 210, 0.82));
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.contact-particle-panel {
+  position: relative;
+  width: 100%;
+  height: clamp(92px, 13vw, 145px);
+  overflow: hidden;
+  border: 1px solid rgba(215, 226, 234, 0.13);
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 20% 50%, rgba(124, 174, 255, 0.16), transparent 32%),
+    radial-gradient(circle at 80% 50%, rgba(211, 80, 255, 0.16), transparent 34%),
+    rgba(215, 226, 234, 0.026);
+  box-shadow: inset 0 0 28px rgba(215, 226, 234, 0.035);
+}
+
+.contact-particle-panel::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+}
+
+.contact-particle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  mix-blend-mode: screen;
+}
+
+.contact-detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  color: rgba(215, 226, 234, 0.62);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.contact-detail svg {
+  width: 15px;
+  height: 15px;
 }
 
 .footer-meta {
@@ -972,17 +1066,27 @@ footer > a:hover {
   }
 
   .project-gallery {
+    grid-template-columns: 1fr;
     grid-template-rows: 1fr;
     height: 58vh;
   }
 
-  .project-stack {
+  .project-gallery img:not(:first-child) {
     display: none;
   }
 
   .footer-meta {
     flex-direction: column;
     gap: 8px;
+  }
+
+  .contact-interaction {
+    width: 100%;
+    margin-top: 18px;
+  }
+
+  .contact-particle-panel {
+    height: 90px;
   }
 }
 
@@ -998,5 +1102,9 @@ footer > a:hover {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .contact-particle-panel {
+    display: none;
   }
 }

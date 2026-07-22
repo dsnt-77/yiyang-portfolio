@@ -8,7 +8,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { CSSProperties, MouseEvent, ReactNode, useRef, useState } from "react";
+import { CSSProperties, MouseEvent, ReactNode, useEffect, useRef, useState } from "react";
 
 const galleryImages = [
   "/portfolio/flashlight-hero.jpg",
@@ -30,22 +30,22 @@ const galleryImages = [
 
 const orbitals = [
   {
-    src: "/portfolio/flashlight-hero.jpg",
+    src: "/orbitals/moon-icon.png",
     className: "orbital orbital-moon",
     direction: -80,
   },
   {
-    src: "/portfolio/handwash-hero.jpg",
+    src: "/orbitals/p59-1.png",
     className: "orbital orbital-gem",
     direction: -80,
   },
   {
-    src: "/portfolio/scooter-hero.jpg",
+    src: "/orbitals/lego-icon.png",
     className: "orbital orbital-lego",
     direction: 80,
   },
   {
-    src: "/portfolio/lounge-hero.jpg",
+    src: "/orbitals/group-134.png",
     className: "orbital orbital-cluster",
     direction: 80,
   },
@@ -94,52 +94,47 @@ type Project = {
   category: string;
   color: string;
   cover: string;
-  images: [string, string, string];
+  linkLabel?: string;
+  images: string[];
 };
 
 const projects: Project[] = [
   {
-    name: "户外照明手电",
-    category: "Industrial Design / 2025",
+    name: "设计作品集",
+    category: "Industrial design portfolio / 2024—2025",
     color: "#7caeff",
-    cover: "/portfolio/flashlight-cover.jpg",
+    cover: "/portfolio/li-yiyang-portfolio-content.pdf",
+    linkLabel: "查看作品集",
     images: [
       "/portfolio/flashlight-hero.jpg",
-      "/portfolio/flashlight-details.jpg",
-      "/portfolio/flashlight-lifestyle.jpg",
-    ],
-  },
-  {
-    name: "儿童洗手机",
-    category: "Product & Interaction / 2025",
-    color: "#ffcd74",
-    cover: "/portfolio/handwash-cover.jpg",
-    images: [
       "/portfolio/handwash-hero.jpg",
-      "/portfolio/handwash-details.jpg",
-      "/portfolio/handwash-lifestyle.jpg",
-    ],
-  },
-  {
-    name: "城市电动滑板车",
-    category: "Mobility Design / 2025",
-    color: "#ff875f",
-    cover: "/portfolio/scooter-cover.jpg",
-    images: [
       "/portfolio/scooter-hero.jpg",
-      "/portfolio/scooter-details.jpg",
-      "/portfolio/scooter-lifestyle.jpg",
+      "/portfolio/lounge-hero.jpg",
     ],
   },
   {
-    name: "公共健康休息厅",
-    category: "System Design / 2024",
-    color: "#6dff8d",
-    cover: "/portfolio/lounge-cover.jpg",
+    name: "视频剪辑案例",
+    category: "James Xi AI YouTube / 视频剪辑",
+    color: "#d350ff",
+    cover: "https://www.youtube.com/@aiJamesxi/videos",
+    linkLabel: "查看频道",
     images: [
-      "/portfolio/lounge-hero.jpg",
-      "/portfolio/lounge-system.jpg",
-      "/portfolio/lounge-details.jpg",
+      "/portfolio/youtube/jamesxi-ai-music.jpg",
+      "/portfolio/youtube/jamesxi-product-ads.jpg",
+      "/portfolio/youtube/jamesxi-music-video.jpg",
+      "/portfolio/youtube/jamesxi-family-photos.jpg",
+    ],
+  },
+  {
+    name: "账号运营案例",
+    category: "James Xi × Flova AI / 社媒账号运营",
+    color: "#6dff8d",
+    cover: "https://x.com/Flovaai",
+    linkLabel: "查看账号",
+    images: [
+      "/portfolio/accounts/jamesxi-youtube-studio.svg",
+      "/portfolio/accounts/flovaai-x.svg",
+      "/portfolio/accounts/flovaai-japan-x.svg",
     ],
   },
 ];
@@ -410,6 +405,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     offset: ["start end", "end start"],
   });
   const scale = useTransform(scrollYProgress, [0.1, 0.72], [1, 0.94]);
+  const isFourUp = project.images.length >= 4;
 
   return (
     <div className="project-stage" ref={cardRef}>
@@ -422,20 +418,22 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <span className="project-category">{project.category}</span>
           <h3>{project.name}</h3>
           <a href={project.cover} className="project-link" target="_blank" rel="noreferrer">
-            项目封面 <ArrowUpRight aria-hidden="true" />
+            {project.linkLabel ?? "查看案例"} <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
-        <div className="project-gallery" style={{ "--accent": project.color } as CSSProperties}>
-          <img
-            className="project-hero-image"
-            src={project.images[0]}
-            alt={`${project.name}主视觉`}
-            loading="lazy"
-          />
-          <div className="project-stack">
-            <img src={project.images[1]} alt={`${project.name}功能细节`} loading="lazy" />
-            <img src={project.images[2]} alt={`${project.name}场景展示`} loading="lazy" />
-          </div>
+        <div
+          className={`project-gallery ${isFourUp ? "is-four-up" : ""}`}
+          style={{ "--accent": project.color } as CSSProperties}
+        >
+          {project.images.map((src, imageIndex) => (
+            <img
+              className={imageIndex === 0 ? "project-hero-image" : undefined}
+              src={src}
+              alt={`${project.name}展示 ${imageIndex + 1}`}
+              loading="lazy"
+              key={src}
+            />
+          ))}
         </div>
       </motion.article>
     </div>
@@ -447,7 +445,7 @@ function ProjectsSection() {
     <section className="projects" id="projects">
       <div className="projects-head">
         <div className="section-kicker">
-          <Asterisk aria-hidden="true" /> Selected work / 04
+          <Asterisk aria-hidden="true" /> Selected work / 03
         </div>
         <h2 className="display-heading gradient-text">Projects</h2>
       </div>
@@ -460,12 +458,316 @@ function ProjectsSection() {
   );
 }
 
+type ContactMethod = {
+  id: string;
+  label: string;
+  detail: string;
+  href?: string;
+  particleText: string;
+  palette: number[];
+};
+
+const contactMethods: ContactMethod[] = [
+  {
+    id: "email",
+    label: "邮箱",
+    detail: "2656738323@qq.com",
+    href: "mailto:2656738323@qq.com",
+    particleText: "EMAIL",
+    palette: [202, 255, 292, 326],
+  },
+  {
+    id: "wechat",
+    label: "微信",
+    detail: "微信号待补充",
+    particleText: "WECHAT",
+    palette: [135, 175, 215, 292],
+  },
+];
+
+function ContactParticleBar({ method }: { method: ContactMethod }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const methodRef = useRef(method);
+  const rebuildRef = useRef<() => void>(() => undefined);
+
+  useEffect(() => {
+    methodRef.current = method;
+    rebuildRef.current();
+  }, [method]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext("2d");
+
+    if (!canvas || !context) {
+      return;
+    }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    type Particle = {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      homeX: number;
+      homeY: number;
+      radius: number;
+      hue: number;
+      seed: number;
+      alpha: number;
+    };
+
+    type Ripple = {
+      x: number;
+      y: number;
+      radius: number;
+      life: number;
+    };
+
+    let particles: Particle[] = [];
+    let ripples: Ripple[] = [];
+    let animationFrame = 0;
+    const pointer = { x: -9999, y: -9999, inside: false };
+
+    function setCanvasSize() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const width = Math.min(1200, Math.max(1, Math.floor(rect.width)));
+      const height = Math.min(220, Math.max(1, Math.floor(rect.height)));
+
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      return { width, height };
+    }
+
+    function buildParticles() {
+      const { width, height } = setCanvasSize();
+      const previousParticles = particles;
+      const activeMethod = methodRef.current;
+      const buffer = document.createElement("canvas");
+      const bufferContext = buffer.getContext("2d", { willReadFrequently: true });
+
+      if (!bufferContext) {
+        return;
+      }
+
+      buffer.width = width;
+      buffer.height = height;
+      bufferContext.clearRect(0, 0, width, height);
+      bufferContext.fillStyle = "#ffffff";
+      bufferContext.textAlign = "center";
+      bufferContext.textBaseline = "middle";
+
+      const fontSize = Math.min(width / (activeMethod.particleText.length * 0.7), height * 0.58);
+      bufferContext.font = `900 ${fontSize}px Kanit, Arial, sans-serif`;
+      bufferContext.fillText(activeMethod.particleText, width / 2, height / 2);
+
+      const imageData = bufferContext.getImageData(0, 0, width, height).data;
+      const sampleGap = width < 640 ? 6 : 7;
+      const rawTargets: Array<{ x: number; y: number }> = [];
+
+      for (let y = 0; y < height; y += sampleGap) {
+        for (let x = 0; x < width; x += sampleGap) {
+          const alpha = imageData[(y * width + x) * 4 + 3];
+
+          if (alpha > 120) {
+            rawTargets.push({ x, y });
+          }
+        }
+      }
+
+      const maxParticles = width < 640 ? 820 : 1400;
+      const stride = Math.max(1, Math.ceil(rawTargets.length / maxParticles));
+      particles = rawTargets
+        .filter((_, index) => index % stride === 0)
+        .map((target, index) => {
+          const previous = previousParticles[index % Math.max(previousParticles.length, 1)];
+          const hue = activeMethod.palette[index % activeMethod.palette.length];
+
+          return {
+            x: previous?.x ?? target.x + (Math.random() - 0.5) * 120,
+            y: previous?.y ?? target.y + (Math.random() - 0.5) * 60,
+            vx: 0,
+            vy: 0,
+            homeX: target.x,
+            homeY: target.y,
+            radius: width < 640 ? 1.15 : 1.35,
+            hue,
+            seed: Math.random() * Math.PI * 2,
+            alpha: 0.72 + Math.random() * 0.28,
+          };
+        });
+    }
+
+    function handlePointerMove(event: PointerEvent) {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = event.clientX - rect.left;
+      pointer.y = event.clientY - rect.top;
+      pointer.inside =
+        pointer.x >= 0 && pointer.x <= rect.width && pointer.y >= 0 && pointer.y <= rect.height;
+    }
+
+    function handlePointerLeave() {
+      pointer.inside = false;
+      pointer.x = -9999;
+      pointer.y = -9999;
+    }
+
+    function handlePointerDown(event: PointerEvent) {
+      const rect = canvas.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+
+      if (x < 0 || x > rect.width || y < 0 || y > rect.height) {
+        return;
+      }
+
+      ripples.push({ x, y, radius: 0, life: 1 });
+    }
+
+    function draw(time: number) {
+      const rect = canvas.getBoundingClientRect();
+      const width = Math.max(1, Math.floor(rect.width));
+      const height = Math.max(1, Math.floor(rect.height));
+
+      context.clearRect(0, 0, width, height);
+      context.globalCompositeOperation = "lighter";
+
+      particles.forEach((particle) => {
+        const homeDx = particle.homeX - particle.x;
+        const homeDy = particle.homeY - particle.y;
+        particle.vx += homeDx * 0.024;
+        particle.vy += homeDy * 0.024;
+
+        if (pointer.inside) {
+          const dx = particle.x - pointer.x;
+          const dy = particle.y - pointer.y;
+          const distance = Math.hypot(dx, dy) || 1;
+          const influence = Math.max(0, 1 - distance / 95);
+
+          if (influence > 0) {
+            const force = influence * influence * 6.8;
+            particle.vx += (dx / distance) * force;
+            particle.vy += (dy / distance) * force;
+          }
+        }
+
+        ripples.forEach((ripple) => {
+          const dx = particle.x - ripple.x;
+          const dy = particle.y - ripple.y;
+          const distance = Math.hypot(dx, dy) || 1;
+          const ring = Math.abs(distance - ripple.radius);
+          const influence = Math.max(0, 1 - ring / 70) * ripple.life;
+
+          if (influence > 0) {
+            particle.vx += (dx / distance) * influence * 10;
+            particle.vy += (dy / distance) * influence * 10;
+          }
+        });
+
+        particle.vx *= 0.84;
+        particle.vy *= 0.84;
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+
+        const twinkle = 58 + Math.sin(time * 0.003 + particle.seed) * 9;
+        context.fillStyle = `hsla(${particle.hue}, 96%, ${twinkle}%, ${particle.alpha})`;
+        context.beginPath();
+        context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+        context.fill();
+      });
+
+      ripples = ripples
+        .map((ripple) => ({
+          ...ripple,
+          radius: ripple.radius + 12,
+          life: ripple.life * 0.94,
+        }))
+        .filter((ripple) => ripple.life > 0.04 && ripple.radius < Math.max(width, height) * 1.2);
+
+      if (pointer.inside) {
+        context.globalCompositeOperation = "source-over";
+        context.strokeStyle = "rgba(215, 226, 234, 0.22)";
+        context.lineWidth = 1;
+        context.beginPath();
+        context.arc(pointer.x, pointer.y, 34, 0, Math.PI * 2);
+        context.stroke();
+      }
+
+      animationFrame = requestAnimationFrame(draw);
+    }
+
+    let resizeFrame = 0;
+    function handleResize() {
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(buildParticles);
+    }
+
+    document.fonts?.ready.then(buildParticles);
+    buildParticles();
+    rebuildRef.current = buildParticles;
+    animationFrame = requestAnimationFrame(draw);
+
+    window.addEventListener("resize", handleResize);
+    canvas.addEventListener("pointermove", handlePointerMove);
+    canvas.addEventListener("pointerleave", handlePointerLeave);
+    canvas.addEventListener("pointerdown", handlePointerDown);
+
+    return () => {
+      cancelAnimationFrame(animationFrame);
+      cancelAnimationFrame(resizeFrame);
+      rebuildRef.current = () => undefined;
+      window.removeEventListener("resize", handleResize);
+      canvas.removeEventListener("pointermove", handlePointerMove);
+      canvas.removeEventListener("pointerleave", handlePointerLeave);
+      canvas.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, []);
+
+  return <canvas className="contact-particle-canvas" ref={canvasRef} aria-hidden="true" />;
+}
+
 function Footer() {
+  const [activeContactId, setActiveContactId] = useState(contactMethods[0].id);
+  const activeContact =
+    contactMethods.find((method) => method.id === activeContactId) ?? contactMethods[0];
+
   return (
     <footer id="contact">
       <div className="footer-orbit" aria-hidden="true" />
       <p>想聊聊 AI、产品或设计？</p>
       <a href="mailto:2656738323@qq.com">Let&apos;s talk</a>
+      <div className="contact-interaction" aria-label="联系方式粒子互动">
+        <div className="contact-switcher" role="tablist" aria-label="选择联系方式">
+          {contactMethods.map((method) => (
+            <button
+              aria-selected={method.id === activeContact.id}
+              className={`contact-choice ${method.id === activeContact.id ? "is-active" : ""}`}
+              key={method.id}
+              onClick={() => setActiveContactId(method.id)}
+              role="tab"
+              type="button"
+            >
+              {method.label}
+            </button>
+          ))}
+        </div>
+        <div className="contact-particle-panel">
+          <ContactParticleBar method={activeContact} />
+        </div>
+        {activeContact.href ? (
+          <a className="contact-detail" href={activeContact.href}>
+            {activeContact.detail} <ArrowUpRight aria-hidden="true" />
+          </a>
+        ) : (
+          <span className="contact-detail">{activeContact.detail}</span>
+        )}
+      </div>
       <div className="footer-meta">
         <span>Li Yiyang © 2026</span>
         <span>AI Product / Operations / Design</span>
