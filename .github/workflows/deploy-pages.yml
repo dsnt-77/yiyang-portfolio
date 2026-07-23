@@ -28,69 +28,74 @@ jobs:
           PAGES_BASE_PATH: /yiyang-portfolio/
         run: |
           node <<'NODE'
-          const fs = require('node:fs/promises');
-          const path = require('node:path');
+          (async () => {
+            const fs = require('node:fs/promises');
+            const path = require('node:path');
 
-          const source = process.env.SOURCE_SITE.replace(/\/$/, '');
-          const basePath = (process.env.PAGES_BASE_PATH || '/yiyang-portfolio/').replace(/\/?$/, '/');
-          const baseNoSlash = basePath.replace(/\/$/, '');
-          const outDir = path.resolve('github-pages');
-          const queue = ['/'];
-          const seen = new Set();
-          const textExtensions = /\.(html|js|css|json|svg|txt|xml)$/i;
-          const staticPathPattern = /\/(?:assets|portfolio|orbitals)\/[^"'()<>\s]+|\/(?:avatar-yiyang-hero\.png|resume-li-yiyang\.pdf|og\.png|favicon\.svg|file\.svg|globe\.svg|window\.svg)/g;
-          const rewritePattern = /(["'(=,\s])\/(assets|portfolio|orbitals|avatar-yiyang-hero\.png|resume-li-yiyang\.pdf|og\.png|favicon\.svg|file\.svg|globe\.svg|window\.svg)/g;
+            const source = process.env.SOURCE_SITE.replace(/\/$/, '');
+            const basePath = (process.env.PAGES_BASE_PATH || '/yiyang-portfolio/').replace(/\/?$/, '/');
+            const baseNoSlash = basePath.replace(/\/$/, '');
+            const outDir = path.resolve('github-pages');
+            const queue = ['/'];
+            const seen = new Set();
+            const textExtensions = /\.(html|js|css|json|svg|txt|xml)$/i;
+            const staticPathPattern = /\/(?:assets|portfolio|orbitals)\/[^"'()<>\s]+|\/(?:avatar-yiyang-hero\.png|resume-li-yiyang\.pdf|og\.png|favicon\.svg|file\.svg|globe\.svg|window\.svg)/g;
+            const rewritePattern = /(["'(=,\s])\/(assets|portfolio|orbitals|avatar-yiyang-hero\.png|resume-li-yiyang\.pdf|og\.png|favicon\.svg|file\.svg|globe\.svg|window\.svg)/g;
 
-          function normalizePath(value) {
-            return value.replace(/[?#].*$/, '').replace(/[),;]+$/, '');
-          }
-
-          function rewriteAssetPaths(text) {
-            return text.replace(rewritePattern, '$1' + baseNoSlash + '/$2');
-          }
-
-          function enqueueFromText(text) {
-            for (const match of text.matchAll(staticPathPattern)) {
-              const next = normalizePath(match[0]);
-              if (next && !seen.has(next)) queue.push(next);
-            }
-          }
-
-          async function download(urlPath) {
-            if (seen.has(urlPath)) return;
-            seen.add(urlPath);
-
-            const response = await fetch(source + urlPath);
-            if (!response.ok) {
-              throw new Error('Failed to fetch ' + urlPath + ': ' + response.status);
+            function normalizePath(value) {
+              return value.replace(/[?#].*$/, '').replace(/[),;]+$/, '');
             }
 
-            const contentType = response.headers.get('content-type') || '';
-            const buffer = Buffer.from(await response.arrayBuffer());
-            const relativePath = urlPath === '/' ? 'index.html' : urlPath.slice(1);
-            const filePath = path.join(outDir, relativePath);
-            await fs.mkdir(path.dirname(filePath), { recursive: true });
-
-            if (contentType.startsWith('text/') || contentType.includes('javascript') || contentType.includes('json') || contentType.includes('svg') || textExtensions.test(relativePath)) {
-              const text = buffer.toString('utf8');
-              enqueueFromText(text);
-              await fs.writeFile(filePath, rewriteAssetPaths(text));
-            } else {
-              await fs.writeFile(filePath, buffer);
+            function rewriteAssetPaths(text) {
+              return text.replace(rewritePattern, '$1' + baseNoSlash + '/$2');
             }
-          }
 
-          await fs.rm(outDir, { recursive: true, force: true });
-          await fs.mkdir(outDir, { recursive: true });
+            function enqueueFromText(text) {
+              for (const match of text.matchAll(staticPathPattern)) {
+                const next = normalizePath(match[0]);
+                if (next && !seen.has(next)) queue.push(next);
+              }
+            }
 
-          while (queue.length) {
-            await download(queue.shift());
-          }
+            async function download(urlPath) {
+              if (seen.has(urlPath)) return;
+              seen.add(urlPath);
 
-          const indexHtml = await fs.readFile(path.join(outDir, 'index.html'), 'utf8');
-          await fs.writeFile(path.join(outDir, '404.html'), indexHtml);
-          await fs.writeFile(path.join(outDir, '.nojekyll'), '');
-          console.log('Mirrored ' + seen.size + ' files from ' + source);
+              const response = await fetch(source + urlPath);
+              if (!response.ok) {
+                throw new Error('Failed to fetch ' + urlPath + ': ' + response.status);
+              }
+
+              const contentType = response.headers.get('content-type') || '';
+              const buffer = Buffer.from(await response.arrayBuffer());
+              const relativePath = urlPath === '/' ? 'index.html' : urlPath.slice(1);
+              const filePath = path.join(outDir, relativePath);
+              await fs.mkdir(path.dirname(filePath), { recursive: true });
+
+              if (contentType.startsWith('text/') || contentType.includes('javascript') || contentType.includes('json') || contentType.includes('svg') || textExtensions.test(relativePath)) {
+                const text = buffer.toString('utf8');
+                enqueueFromText(text);
+                await fs.writeFile(filePath, rewriteAssetPaths(text));
+              } else {
+                await fs.writeFile(filePath, buffer);
+              }
+            }
+
+            await fs.rm(outDir, { recursive: true, force: true });
+            await fs.mkdir(outDir, { recursive: true });
+
+            while (queue.length) {
+              await download(queue.shift());
+            }
+
+            const indexHtml = await fs.readFile(path.join(outDir, 'index.html'), 'utf8');
+            await fs.writeFile(path.join(outDir, '404.html'), indexHtml);
+            await fs.writeFile(path.join(outDir, '.nojekyll'), '');
+            console.log('Mirrored ' + seen.size + ' files from ' + source);
+          })().catch((error) => {
+            console.error(error);
+            process.exit(1);
+          });
           NODE
 
       - name: Configure Pages
