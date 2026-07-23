@@ -39,11 +39,11 @@ jobs:
             const queue = ['/'];
             const seen = new Set();
             const textExtensions = /\.(html|js|css|json|svg|txt|xml)$/i;
-            const staticPathPattern = /\/(?:assets|portfolio|orbitals)\/[^"'()<>\s]+|\/(?:avatar-yiyang-hero\.png|resume-li-yiyang\.pdf|og\.png|favicon\.svg|file\.svg|globe\.svg|window\.svg)/g;
+            const staticPathPattern = /\/(?:assets|portfolio|orbitals)\/[^"'()<>,\s]+|\/(?:avatar-yiyang-hero\.png|resume-li-yiyang\.pdf|og\.png|favicon\.svg|file\.svg|globe\.svg|window\.svg)/g;
             const rewritePattern = /(["'(=,\s])\/(assets|portfolio|orbitals|avatar-yiyang-hero\.png|resume-li-yiyang\.pdf|og\.png|favicon\.svg|file\.svg|globe\.svg|window\.svg)/g;
 
             function normalizePath(value) {
-              return value.replace(/[?#].*$/, '').replace(/[),;]+$/, '');
+              return value.replace(/[?#].*$/, '').replace(/[\x60),;]+$/, '');
             }
 
             function rewriteAssetPaths(text) {
@@ -63,6 +63,10 @@ jobs:
 
               const response = await fetch(source + urlPath);
               if (!response.ok) {
+                if (response.status === 404) {
+                  console.warn('Skipped missing asset ' + urlPath);
+                  return;
+                }
                 throw new Error('Failed to fetch ' + urlPath + ': ' + response.status);
               }
 
